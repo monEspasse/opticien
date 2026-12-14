@@ -1,0 +1,1455 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4361ee">
+  <title>Paramètres — VisioPro</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+  <style>
+/* ============================================================
+   1. DESIGN TOKENS (repris des autres pages)
+   ============================================================ */
+:root {
+    --brand-50: #eef2ff; --brand-100: #e0e7ff; --brand-200: #c7d2fe;
+    --brand-300: #a5b4fc; --brand-400: #818cf8; --brand-500: #6366f1;
+    --brand-600: #4f46e5; --brand-700: #4338ca; --brand-800: #3730a3; --brand-900: #312e81;
+
+    --n-0: #ffffff; --n-50: #f8fafc; --n-100: #f1f5f9; --n-200: #e2e8f0;
+    --n-300: #cbd5e1; --n-400: #94a3b8; --n-500: #64748b; --n-600: #475569;
+    --n-700: #334155; --n-800: #1e293b; --n-900: #0f172a; --n-950: #020617;
+
+    --success: #10b981; --success-bg: #d1fae5;
+    --warning: #f59e0b; --warning-bg: #fef3c7;
+    --danger:  #ef4444; --danger-bg:  #fee2e2;
+    --info:    #3b82f6; --info-bg:    #dbeafe;
+
+    --violet: #8b5cf6; --pink: #ec4899; --cyan: #06b6d4; --lime: #84cc16;
+
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --text-subtle: #94a3b8;
+
+    --sh-xs: 0 1px 2px rgba(15,23,42,.05);
+    --sh-sm: 0 2px 4px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+    --sh-md: 0 4px 12px rgba(15,23,42,.08), 0 2px 4px rgba(15,23,42,.04);
+    --sh-lg: 0 12px 24px rgba(15,23,42,.10), 0 4px 8px rgba(15,23,42,.05);
+    --sh-xl: 0 24px 48px rgba(15,23,42,.14), 0 8px 16px rgba(15,23,42,.06);
+    --sh-brand: 0 8px 24px rgba(79,70,229,.25);
+
+    --r-xs: 6px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+    --r-xl: 20px; --r-2xl: 24px; --r-3xl: 32px; --r-full: 9999px;
+
+    --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem;
+    --s-5: 1.25rem; --s-6: 1.5rem; --s-8: 2rem; --s-10: 2.5rem;
+    --s-12: 3rem; --s-16: 4rem;
+
+    --ease: cubic-bezier(.4,0,.2,1);
+    --ease-spring: cubic-bezier(.34,1.56,.64,1);
+    --dur-fast: 150ms;
+    --dur: 250ms;
+    --dur-slow: 400ms;
+
+    --sidebar-w: 264px;
+    --sidebar-w-collapsed: 72px;
+    --header-h: 64px;
+}
+
+html[data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111a2e;
+    --surface-2: #0f172a;
+    --surface-3: #1e293b;
+    --border: #1e293b;
+    --border-strong: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-subtle: #64748b;
+    --sh-xs: 0 1px 2px rgba(0,0,0,.3);
+    --sh-sm: 0 2px 4px rgba(0,0,0,.4);
+    --sh-md: 0 4px 12px rgba(0,0,0,.5);
+    --sh-lg: 0 12px 24px rgba(0,0,0,.55);
+    --sh-xl: 0 24px 48px rgba(0,0,0,.6);
+}
+
+/* ============================================================
+   2. RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: none; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+:focus-visible { outline: 2px solid var(--brand-500); outline-offset: 2px; border-radius: var(--r-xs); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--r-full);
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--n-400); background-clip: content-box; }
+
+.hidden { display: none !important; }
+
+/* ============================================================
+   3. APP SHELL
+   ============================================================ */
+.app {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    grid-template-rows: var(--header-h) 1fr;
+    grid-template-areas: "sidebar header" "sidebar main";
+    min-height: 100vh;
+    transition: grid-template-columns var(--dur) var(--ease);
+}
+.app.sidebar-collapsed { grid-template-columns: var(--sidebar-w-collapsed) 1fr; }
+
+/* ============================================================
+   4. SIDEBAR
+   ============================================================ */
+.sidebar {
+    grid-area: sidebar;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 50;
+    transition: all var(--dur) var(--ease);
+}
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    height: var(--header-h);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+    transition: padding var(--dur) var(--ease);
+}
+.brand-logo {
+    width: 36px; height: 36px;
+    border-radius: var(--r-md);
+    background: linear-gradient(135deg, var(--brand-500), var(--violet));
+    display: grid; place-items: center;
+    color: #fff; font-weight: 800; font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: var(--sh-brand);
+    transition: transform var(--dur) var(--ease-spring);
+    overflow: hidden;
+}
+.brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+.brand-logo:hover { transform: rotate(-6deg) scale(1.05); }
+.brand-text {
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+    background: linear-gradient(135deg, var(--brand-600), var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: opacity var(--dur) var(--ease);
+}
+.app.sidebar-collapsed .brand-text { opacity: 0; pointer-events: none; }
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--s-3) var(--s-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+}
+.nav-section-label {
+    font-size: .65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--text-subtle);
+    padding: var(--s-3) var(--s-3) var(--s-2);
+    white-space: nowrap;
+    transition: opacity var(--dur) var(--ease);
+}
+.app.sidebar-collapsed .nav-section-label { opacity: 0; }
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-3);
+    border-radius: var(--r-md);
+    color: var(--text-muted);
+    font-size: .875rem;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    transition: all var(--dur-fast) var(--ease);
+    white-space: nowrap;
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+}
+.nav-item:hover { background: var(--surface-3); color: var(--text); transform: translateX(2px); }
+.nav-item.active {
+    background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+    color: #fff;
+    box-shadow: var(--sh-brand);
+}
+.nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: -8px; top: 50%;
+    transform: translateY(-50%);
+    width: 3px; height: 20px;
+    background: var(--brand-500);
+    border-radius: var(--r-full);
+}
+.nav-icon { width: 20px; height: 20px; display: grid; place-items: center; font-size: .95rem; flex-shrink: 0; }
+.nav-label { flex: 1; transition: opacity var(--dur) var(--ease); }
+.app.sidebar-collapsed .nav-label { opacity: 0; pointer-events: none; }
+.nav-badge {
+    padding: 2px 6px;
+    border-radius: var(--r-full);
+    font-size: .65rem;
+    font-weight: 700;
+    background: var(--success);
+    color: #fff;
+}
+.app.sidebar-collapsed .nav-badge { display: none; }
+
+.nav-sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--dur) var(--ease);
+    margin-left: var(--s-6);
+    border-left: 1px solid var(--border);
+    padding-left: var(--s-3);
+}
+.nav-item.open + .nav-sub { grid-template-rows: 1fr; }
+.nav-sub-inner { overflow: hidden; display: flex; flex-direction: column; gap: 2px; padding: var(--s-1) 0; }
+.nav-sub a {
+    display: flex; align-items: center; gap: var(--s-2);
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--r-sm);
+    font-size: .8rem;
+    color: var(--text-muted);
+    transition: all var(--dur-fast) var(--ease);
+}
+.nav-sub a:hover { background: var(--surface-3); color: var(--brand-600); }
+.nav-sub a i { width: 14px; font-size: .7rem; color: var(--brand-400); }
+.app.sidebar-collapsed .nav-sub { display: none; }
+
+.sidebar-footer {
+    flex-shrink: 0;
+    padding: var(--s-3);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+}
+.user-chip {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-2);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+    min-width: 0;
+    position: relative;
+}
+.user-chip:hover { background: var(--surface-3); transform: translateX(2px); }
+.user-chip:active { transform: translateX(0) scale(.98); }
+.user-chip::after {
+    content: '\f054';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: .6rem;
+    color: var(--text-subtle);
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: all var(--dur-fast) var(--ease);
+    margin-left: auto;
+    flex-shrink: 0;
+}
+.user-chip:hover::after { opacity: 1; transform: translateX(0); }
+
+.user-avatar { position: relative; width: 36px; height: 36px; flex-shrink: 0; }
+.user-avatar img {
+    width: 100%; height: 100%;
+    border-radius: var(--r-full);
+    object-fit: cover;
+    border: 2px solid var(--surface);
+    box-shadow: var(--sh-sm);
+}
+.user-status {
+    position: absolute;
+    bottom: -2px; right: -2px;
+    width: 12px; height: 12px;
+    border-radius: var(--r-full);
+    background: var(--success);
+    border: 2px solid var(--surface);
+    animation: pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+    0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,.5); }
+    50% { box-shadow: 0 0 0 4px rgba(16,185,129,0); }
+}
+.user-meta { min-width: 0; flex: 1; transition: opacity var(--dur) var(--ease); }
+.app.sidebar-collapsed .user-meta { opacity: 0; pointer-events: none; }
+.app.sidebar-collapsed .user-chip::after { display: none; }
+.user-name { font-size: .85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role { font-size: .7rem; color: var(--text-subtle); display: flex; align-items: center; gap: 4px; }
+.user-role i { font-size: .5rem; color: var(--success); }
+.btn-icon {
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    border-radius: var(--r-md);
+    color: var(--text-muted);
+    transition: all var(--dur-fast) var(--ease);
+    flex-shrink: 0;
+}
+.btn-icon:hover { background: var(--surface-3); color: var(--danger); }
+
+/* ============================================================
+   5. HEADER
+   ============================================================ */
+.header {
+    grid-area: header;
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: 0 var(--s-4);
+    position: sticky; top: 0;
+    z-index: 40;
+}
+.btn-menu {
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: var(--r-md);
+    color: var(--text-muted);
+    transition: all var(--dur-fast) var(--ease);
+}
+.btn-menu:hover { background: var(--surface-3); color: var(--text); }
+
+.breadcrumb { display: flex; align-items: center; gap: var(--s-2); font-size: .85rem; color: var(--text-muted); }
+.breadcrumb .current { color: var(--text); font-weight: 600; }
+.breadcrumb i { font-size: .6rem; opacity: .5; }
+.header-spacer { flex: 1; }
+
+.header-actions { display: flex; align-items: center; gap: var(--s-1); }
+.btn-header {
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: var(--r-md);
+    color: var(--text-muted);
+    position: relative;
+    transition: all var(--dur-fast) var(--ease);
+}
+.btn-header:hover { background: var(--surface-3); color: var(--text); }
+
+/* ============================================================
+   6. MAIN
+   ============================================================ */
+.main {
+    grid-area: main;
+    padding: var(--s-6);
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(100vh - var(--header-h));
+}
+@media (min-width: 1400px) { .main { padding: var(--s-8); } }
+
+.page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-4);
+    margin-bottom: var(--s-6);
+    flex-wrap: wrap;
+}
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    background: linear-gradient(135deg, var(--text), var(--brand-600));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.page-subtitle { font-size: .85rem; color: var(--text-muted); margin-top: var(--s-1); }
+
+/* ============================================================
+   7. CARDS & PANELS
+   ============================================================ */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    transition: box-shadow var(--dur) var(--ease);
+    margin-bottom: var(--s-6);
+}
+.card:hover { box-shadow: var(--sh-md); }
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: var(--s-4) var(--s-5);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+}
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    font-size: 1rem;
+    font-weight: 700;
+}
+.card-title-icon {
+    width: 32px; height: 32px;
+    border-radius: var(--r-sm);
+    background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+    color: #fff;
+    display: grid; place-items: center;
+    font-size: .8rem;
+}
+.card-body { padding: var(--s-5); }
+
+/* ============================================================
+   8. PROFIL GRID
+   ============================================================ */
+.profil-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--s-5);
+    align-items: start;
+}
+@media (max-width: 1024px) {
+    .profil-grid { grid-template-columns: 1fr; }
+}
+
+/* Carte photo */
+.photo-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    padding: var(--s-6);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-4);
+    box-shadow: var(--sh-sm);
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-4));
+}
+.photo-wrapper {
+    position: relative;
+    width: 140px; height: 140px;
+    transition: transform var(--dur) var(--ease-spring);
+}
+.photo-wrapper:hover { transform: scale(1.03); }
+.photo-wrapper img {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--brand-100);
+    box-shadow: var(--sh-md);
+}
+html[data-theme="dark"] .photo-wrapper img { border-color: rgba(99,102,241,.3); }
+.photo-wrapper .photo-placeholder {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-500), var(--violet));
+    display: grid; place-items: center;
+    color: #fff;
+    font-size: 3rem;
+    font-weight: 800;
+    border: 4px solid var(--brand-100);
+    box-shadow: var(--sh-md);
+}
+html[data-theme="dark"] .photo-wrapper .photo-placeholder { border-color: rgba(99,102,241,.3); }
+.photo-edit-btn {
+    position: absolute;
+    bottom: 4px; right: 4px;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+    color: #fff;
+    border: 3px solid var(--surface);
+    display: grid; place-items: center;
+    cursor: pointer;
+    box-shadow: var(--sh-md);
+    transition: all var(--dur) var(--ease-spring);
+}
+.photo-edit-btn:hover { transform: scale(1.15) rotate(-6deg); box-shadow: var(--sh-brand); }
+.photo-info { text-align: center; }
+.photo-info-name { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: var(--s-1); }
+.photo-info-role {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: var(--r-full);
+    background: var(--success-bg);
+    color: #047857;
+    font-size: .72rem;
+    font-weight: 700;
+}
+html[data-theme="dark"] .photo-info-role { background: rgba(16,185,129,.15); color: #34d399; }
+.photo-hint {
+    font-size: .72rem;
+    color: var(--text-subtle);
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   9. FORMULAIRES
+   ============================================================ */
+.form-group { margin-bottom: var(--s-4); }
+.form-label {
+    display: block;
+    font-size: .82rem;
+    font-weight: 600;
+    margin-bottom: var(--s-2);
+    color: var(--text);
+}
+.form-label .required { color: var(--danger); }
+.form-control {
+    width: 100%;
+    padding: var(--s-3) var(--s-4);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    background: var(--surface);
+    font-size: .9rem;
+    transition: all var(--dur-fast) var(--ease);
+    font-family: inherit;
+    color: var(--text);
+}
+.form-control:focus {
+    outline: none;
+    border-color: var(--brand-400);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-500) 15%, transparent);
+}
+.form-control[readonly] { background: var(--surface-3); cursor: not-allowed; color: var(--text-muted); }
+.form-hint { font-size: .72rem; color: var(--text-subtle); margin-top: var(--s-1); display: block; }
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-4); }
+@media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+
+.password-wrap { position: relative; }
+.password-wrap .toggle-eye {
+    position: absolute;
+    right: var(--s-3);
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: var(--text-subtle);
+    font-size: .95rem;
+    padding: var(--s-1);
+    border-radius: var(--r-sm);
+    transition: all var(--dur-fast) var(--ease);
+}
+.password-wrap .toggle-eye:hover { color: var(--brand-500); background: var(--surface-3); }
+
+.section-sep {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    margin: var(--s-6) 0 var(--s-4);
+    color: var(--text-subtle);
+    font-size: .72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+.section-sep::before,
+.section-sep::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.section-sep:first-child { margin-top: 0; }
+
+/* ============================================================
+   10. BOUTONS
+   ============================================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    padding: var(--s-3) var(--s-5);
+    border-radius: var(--r-md);
+    font-size: .88rem;
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+    white-space: nowrap;
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+}
+.btn:disabled { opacity: .6; cursor: not-allowed; transform: none !important; }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(79,70,229,.25);
+}
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79,70,229,.35);
+}
+.btn-ghost {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+.btn-ghost:hover:not(:disabled) {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+}
+.btn-block { width: 100%; }
+.btn-sm { padding: var(--s-2) var(--s-3); font-size: .8rem; }
+
+/* ============================================================
+   11. ALERTES / MESSAGES
+   ============================================================ */
+.alert {
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--r-md);
+    font-size: .85rem;
+    margin-bottom: var(--s-4);
+    display: none;
+    align-items: flex-start;
+    gap: var(--s-3);
+    animation: slideDown .3s var(--ease);
+}
+.alert.show { display: flex; }
+.alert.success { background: var(--success-bg); color: #047857; border-left: 3px solid var(--success); }
+.alert.error { background: var(--danger-bg); color: #b91c1c; border-left: 3px solid var(--danger); }
+.alert.warning { background: var(--warning-bg); color: #92400e; border-left: 3px solid var(--warning); }
+.alert.info { background: var(--info-bg); color: #1e40af; border-left: 3px solid var(--info); }
+html[data-theme="dark"] .alert.success { background: rgba(16,185,129,.15); color: #34d399; }
+html[data-theme="dark"] .alert.error { background: rgba(239,68,68,.15); color: #f87171; }
+html[data-theme="dark"] .alert.warning { background: rgba(245,158,11,.15); color: #fbbf24; }
+html[data-theme="dark"] .alert.info { background: rgba(59,130,246,.15); color: #93c5fd; }
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================================
+   12. LOADER
+   ============================================================ */
+.loader {
+    position: fixed; inset: 0;
+    background: rgba(15,23,42,.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+.loader.active { display: flex; }
+.loader .spinner {
+    width: 48px; height: 48px;
+    border: 4px solid rgba(255,255,255,.2);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   13. TOASTS
+   ============================================================ */
+.toast-container {
+    position: fixed;
+    top: var(--s-4); right: var(--s-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    z-index: 10000;
+    pointer-events: none;
+    max-width: 380px;
+}
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--toast-color, var(--brand-500));
+    border-radius: var(--r-md);
+    box-shadow: var(--sh-lg);
+    pointer-events: auto;
+    animation: toastIn var(--dur) var(--ease-spring);
+    position: relative;
+    overflow: hidden;
+    max-width: 380px;
+    font-size: .85rem;
+}
+.toast::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 2px; width: 100%;
+    background: var(--toast-color, var(--brand-500));
+    animation: progress 4s linear forwards;
+}
+@keyframes toastIn {
+    from { opacity: 0; transform: translateX(100%); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes progress { from { width: 100%; } to { width: 0%; } }
+.toast-icon {
+    width: 32px; height: 32px;
+    border-radius: var(--r-full);
+    background: color-mix(in srgb, var(--toast-color) 15%, transparent);
+    color: var(--toast-color, var(--brand-500));
+    display: grid; place-items: center;
+    font-size: .85rem;
+    flex-shrink: 0;
+}
+.toast-body { flex: 1; min-width: 0; }
+.toast-title { font-size: .85rem; font-weight: 700; color: var(--text); }
+.toast-msg { font-size: .78rem; color: var(--text-muted); margin-top: 2px; }
+.toast-close {
+    width: 24px; height: 24px;
+    display: grid; place-items: center;
+    border-radius: var(--r-sm);
+    color: var(--text-subtle);
+    font-size: .7rem;
+    transition: all var(--dur-fast) var(--ease);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+.toast-close:hover { background: var(--surface-3); color: var(--text); }
+.toast.success { --toast-color: var(--success); }
+.toast.error { --toast-color: var(--danger); }
+.toast.warning { --toast-color: var(--warning); }
+.toast.info { --toast-color: var(--info); }
+
+/* ============================================================
+   14. RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+    .app { grid-template-columns: var(--sidebar-w-collapsed) 1fr; }
+    .app .brand-text, .app .nav-label, .app .nav-section-label,
+    .app .user-meta, .app .nav-badge { opacity: 0; pointer-events: none; }
+    .app .nav-sub { display: none; }
+    .app .user-chip::after { display: none; }
+}
+
+@media (max-width: 768px) {
+    .app { grid-template-columns: 1fr; grid-template-areas: "header" "main"; }
+    .sidebar {
+        position: fixed;
+        top: 0; left: 0;
+        width: var(--sidebar-w);
+        height: 100vh;
+        transform: translateX(-100%);
+        transition: transform var(--dur) var(--ease);
+        z-index: 100;
+        box-shadow: var(--sh-xl);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar .brand-text, .sidebar .nav-label, .sidebar .nav-section-label,
+    .sidebar .user-meta, .sidebar .nav-badge { opacity: 1; pointer-events: auto; }
+    .sidebar .nav-sub { display: block; }
+    .sidebar-backdrop {
+        position: fixed; inset: 0;
+        background: rgba(15,23,42,.5);
+        backdrop-filter: blur(4px);
+        z-index: 99;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--dur) var(--ease);
+    }
+    .sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
+    .main { padding: var(--s-4); padding-bottom: 90px; }
+    .page-title { font-size: 1.25rem; }
+    .photo-card { position: static; }
+    .toast-container { max-width: 90%; right: .5rem; top: .5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+  </style>
+</head>
+<body>
+
+<!-- ===== TOASTS ===== -->
+<div class="toast-container" id="toastZone"></div>
+
+<!-- ===== LOADER ===== -->
+<div class="loader" id="loader"><div class="spinner"></div></div>
+
+<!-- ===== APP SHELL ===== -->
+<div class="app" id="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+    <div class="sidebar-brand">
+      <div class="brand-logo">
+        <img src="logoAppli.png" alt="VisioPro" onerror="this.style.display='none';this.parentElement.textContent='V';">
+      </div>
+      <div class="brand-text">VisioPro</div>
+    </div>
+
+    <nav class="sidebar-nav" role="navigation">
+      <div class="nav-section-label">Général</div>
+
+      <div class="nav-item" data-nav="dashboard" onclick="toggleNavSub(this)">
+        <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+        <span class="nav-label">Tableau de bord</span>
+        <i class="fas fa-chevron-down" style="font-size:.6rem;opacity:.6;"></i>
+      </div>
+      <div class="nav-sub">
+        <div class="nav-sub-inner">
+          <a href="Accueil.html"><i class="fas fa-home"></i>Accueil</a>
+        </div>
+      </div>
+
+      <div class="nav-section-label">Activité</div>
+
+      <div class="nav-item" data-nav="deals" onclick="toggleNavSub(this)">
+        <span class="nav-icon"><i class="fas fa-handshake"></i></span>
+        <span class="nav-label">Deals</span>
+        <i class="fas fa-chevron-down" style="font-size:.6rem;opacity:.6;"></i>
+      </div>
+      <div class="nav-sub">
+        <div class="nav-sub-inner">
+          <a href="Data.html"><i class="fas fa-users"></i>Clients</a>
+          <a href="prospect.html"><i class="fas fa-user-plus"></i>Prospects</a>
+        </div>
+      </div>
+
+      <div class="nav-item" data-nav="stock" onclick="window.location.href='Stock.html'">
+        <span class="nav-icon"><i class="fas fa-boxes-stacked"></i></span>
+        <span class="nav-label">Stock</span>
+      </div>
+
+      <div class="nav-item" data-nav="assurances" onclick="window.location.href='Facturation.html'">
+        <span class="nav-icon"><i class="fas fa-shield-halved"></i></span>
+        <span class="nav-label">Assurances</span>
+      </div>
+
+      <div class="nav-item" data-nav="caisse" onclick="window.location.href='Caisse.html'">
+        <span class="nav-icon"><i class="fas fa-cash-register"></i></span>
+        <span class="nav-label">Caisse</span>
+      </div>
+
+      <div class="nav-section-label">Système</div>
+
+      <div class="nav-item" data-nav="admin" onclick="window.location.href='Admin.html'">
+        <span class="nav-icon"><i class="fas fa-user-cog"></i></span>
+        <span class="nav-label">Admin</span>
+        <span class="nav-badge">Admin</span>
+      </div>
+
+      <div class="nav-item active" data-nav="parametres">
+        <span class="nav-icon"><i class="fas fa-user-gear"></i></span>
+        <span class="nav-label">Paramètres</span>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-chip" title="Mon profil" id="userChip" role="button" tabindex="0" aria-label="Ouvrir les paramètres du profil">
+        <div class="user-avatar">
+          <img src="" alt="" id="profile-img">
+          <span class="user-status"></span>
+        </div>
+        <div class="user-meta">
+          <div class="user-name" id="username-display">—</div>
+          <div class="user-role"><i class="fas fa-circle"></i> actif</div>
+        </div>
+      </div>
+      <button class="btn-icon" id="logout-btn" title="Déconnexion" aria-label="Déconnexion">
+        <i class="fas fa-right-from-bracket"></i>
+      </button>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <button class="btn-menu" id="btnMenu" aria-label="Menu">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="breadcrumb" aria-label="Fil d'ariane">
+      <span>VisioPro</span>
+      <i class="fas fa-chevron-right"></i>
+      <span>Système</span>
+      <i class="fas fa-chevron-right"></i>
+      <span class="current">Paramètres</span>
+    </nav>
+
+    <div class="header-spacer"></div>
+
+    <div class="header-actions">
+      <button class="btn-header" id="themeToggle" title="Thème" aria-label="Changer le thème">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main" role="main">
+
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">Mon profil</h1>
+        <p class="page-subtitle">Gérez vos informations personnelles et vos identifiants</p>
+      </div>
+    </div>
+
+    <!-- ALERT -->
+    <div class="alert" id="globalAlert"></div>
+
+    <div class="profil-grid">
+
+      <!-- PHOTO CARD -->
+      <div class="photo-card">
+        <div class="photo-wrapper" id="photoWrapper">
+          <!-- Rempli dynamiquement -->
+        </div>
+        <input type="file" id="photoInput" accept="image/*" style="display:none">
+        <div class="photo-info">
+          <div class="photo-info-name" id="photoInfoName">—</div>
+          <div class="photo-info-role"><i class="fas fa-circle" style="font-size:.5rem;"></i> Compte actif</div>
+        </div>
+        <p class="photo-hint">
+          <i class="fas fa-info-circle"></i>
+          Cliquez sur <i class="fas fa-camera"></i> pour changer votre photo.<br>
+          JPG, PNG — 2 Mo max.
+        </p>
+      </div>
+
+      <!-- FORM CARD -->
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">
+            <div class="card-title-icon"><i class="fas fa-user-edit"></i></div>
+            <span>Informations du compte</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <form id="profilForm" onsubmit="return false;">
+
+            <div class="form-group">
+              <label class="form-label">Nom d'utilisateur actuel</label>
+              <input type="text" class="form-control" id="username" readonly>
+              <span class="form-hint"><i class="fas fa-info-circle"></i> Ce nom vous identifie dans l'application</span>
+            </div>
+
+            <div class="section-sep">Modifier mes identifiants</div>
+
+            <div class="form-group">
+              <label class="form-label">Nouveau nom d'utilisateur</label>
+              <input type="text" class="form-control" id="newUsername" placeholder="Laisser vide pour ne pas changer" autocomplete="off">
+              <span class="form-hint"><i class="fas fa-lightbulb"></i> 3 caractères minimum. Entraînera une reconnexion.</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Nouveau mot de passe</label>
+                <div class="password-wrap">
+                  <input type="password" class="form-control" id="newPassword" placeholder="••••••••" autocomplete="new-password">
+                  <i class="fas fa-eye toggle-eye" onclick="togglePassword('newPassword', this)"></i>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Confirmer le mot de passe</label>
+                <div class="password-wrap">
+                  <input type="password" class="form-control" id="confirmPassword" placeholder="••••••••" autocomplete="new-password">
+                  <i class="fas fa-eye toggle-eye" onclick="togglePassword('confirmPassword', this)"></i>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-block" id="saveBtn" onclick="sauvegarderProfil()">
+              <i class="fas fa-save"></i> Enregistrer les modifications
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+/* ============================================================
+   CONFIG
+   ============================================================ */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzFmMSBTBdw8_DcCC1R0Oice_ecTCrggK4Gp59elsQSwhwdRjuuweo18_z79nTZUv6pgA/exec';
+const SESSION_KEYS = { USER: 'utilisateur', TOKEN: 'apiToken' };
+
+let currentProfil = { username: '', photoUrl: '' };
+let toastId = 0;
+
+/* ============================================================
+   UTILITAIRES
+   ============================================================ */
+const $ = id => document.getElementById(id);
+
+function getToken() {
+  return sessionStorage.getItem(SESSION_KEYS.TOKEN) || localStorage.getItem(SESSION_KEYS.TOKEN);
+}
+function getUser() {
+  return sessionStorage.getItem(SESSION_KEYS.USER) || localStorage.getItem(SESSION_KEYS.USER) || 'Utilisateur';
+}
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function showLoader(show) { $('loader').classList.toggle('active', show); }
+
+function showToast(message, type = 'info', duration = 4000) {
+  const container = $('toastZone');
+  if (!container) return;
+  const id = `toast-${toastId++}`;
+  const colors = { success: 'var(--success)', error: 'var(--danger)', warning: 'var(--warning)', info: 'var(--info)' };
+  const icons = { success: 'fa-check', error: 'fa-xmark', warning: 'fa-exclamation', info: 'fa-info' };
+  const titles = { success: 'Succès', error: 'Erreur', warning: 'Attention', info: 'Info' };
+
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.id = id;
+  t.style.setProperty('--toast-color', colors[type] || colors.info);
+  t.innerHTML = `
+    <div class="toast-icon"><i class="fas ${icons[type] || icons.info}"></i></div>
+    <div class="toast-body">
+      <div class="toast-title">${titles[type] || 'Info'}</div>
+      <div class="toast-msg">${escapeHtml(message)}</div>
+    </div>
+    <button class="toast-close" onclick="closeToast('${id}')"><i class="fas fa-xmark"></i></button>
+  `;
+  container.appendChild(t);
+  setTimeout(() => closeToast(id), duration);
+  return id;
+}
+function closeToast(id) {
+  const t = document.getElementById(id);
+  if (t) { t.style.opacity = '0'; t.style.transform = 'translateX(100%)'; setTimeout(() => t.remove(), 300); }
+}
+
+function showAlert(msg, type = 'info') {
+  const el = $('globalAlert');
+  if (!el) return;
+  const icons = { success: 'fa-check-circle', error: 'fa-exclamation-circle', warning: 'fa-triangle-exclamation', info: 'fa-info-circle' };
+  el.className = `alert show ${type}`;
+  el.innerHTML = `<i class="fas ${icons[type] || icons.info}"></i><span>${escapeHtml(msg)}</span>`;
+  if (type === 'success') setTimeout(() => el.classList.remove('show'), 5000);
+}
+
+function togglePassword(id, icon) {
+  const input = $(id);
+  if (input.type === 'password') {
+    input.type = 'text';
+    icon.classList.remove('fa-eye');
+    icon.classList.add('fa-eye-slash');
+  } else {
+    input.type = 'password';
+    icon.classList.remove('fa-eye-slash');
+    icon.classList.add('fa-eye');
+  }
+}
+
+/* ============================================================
+   THEME / SIDEBAR
+   ============================================================ */
+function initTheme() {
+  const saved = localStorage.getItem('visiopro-theme') || 'auto';
+  applyTheme(saved);
+  const tt = $('themeToggle');
+  if (tt && !tt.dataset.bound) {
+    tt.dataset.bound = '1';
+    tt.addEventListener('click', () => {
+      const cur = document.documentElement.getAttribute('data-theme') || 'light';
+      const next = cur === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+      localStorage.setItem('visiopro-theme', next);
+    });
+  }
+}
+function applyTheme(theme) {
+  if (theme === 'auto') {
+    theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  document.documentElement.setAttribute('data-theme', theme);
+  const icon = document.querySelector('#themeToggle i');
+  if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+}
+
+function initSidebar() {
+  const app = $('app');
+  const sidebar = $('sidebar');
+  const backdrop = $('sidebarBackdrop');
+  const btnMenu = $('btnMenu');
+  if (!app || !sidebar || !btnMenu) return;
+  btnMenu.addEventListener('click', () => {
+    if (window.innerWidth <= 768) {
+      sidebar.classList.toggle('open');
+      backdrop?.classList.toggle('open');
+    } else {
+      app.classList.toggle('sidebar-collapsed');
+      localStorage.setItem('visiopro-sidebar-collapsed', app.classList.contains('sidebar-collapsed'));
+    }
+  });
+  backdrop?.addEventListener('click', () => {
+    sidebar.classList.remove('open');
+    backdrop.classList.remove('open');
+  });
+  if (localStorage.getItem('visiopro-sidebar-collapsed') === 'true' && window.innerWidth > 768) {
+    app.classList.add('sidebar-collapsed');
+  }
+}
+
+function toggleNavSub(el) {
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.nav-item.open').forEach(i => i.classList.remove('open'));
+  if (!isOpen) el.classList.add('open');
+}
+
+function handleLogout() {
+  sessionStorage.clear();
+  localStorage.removeItem('utilisateur');
+  localStorage.removeItem('token');
+  localStorage.removeItem('apiToken');
+  window.location.href = 'code.html';
+}
+
+/* ============================================================
+   USER CHIP → Paramètres (mais on est DÉJÀ ici)
+   ============================================================ */
+function initUserChip() {
+  const chip = $('userChip');
+  if (!chip || chip.dataset.bound === '1') return;
+  chip.dataset.bound = '1';
+  // Sur cette page, on ne fait rien de spécial (on est déjà sur Paramètres)
+  // mais on garde le style hover actif
+}
+
+/* ============================================================
+   CHARGEMENT DU PROFIL
+   ============================================================ */
+async function chargerProfil() {
+  showLoader(true);
+  try {
+    const token = getToken();
+    if (!token) { window.location.href = 'code.html'; return; }
+
+    const resp = await fetch(`${API_URL}?action=getprofilutilisateur&token=${encodeURIComponent(token)}`);
+    const result = await resp.json();
+
+    if (!result.success) throw new Error(result.message || 'Erreur de chargement');
+
+    currentProfil = result.data || {};
+    currentProfil.username = currentProfil.username || getUser();
+
+    $('username').value = currentProfil.username || '';
+    $('photoInfoName').textContent = currentProfil.username || 'Utilisateur';
+
+    afficherPhoto(currentProfil.photoUrl, currentProfil.username);
+
+    // Met à jour la sidebar
+    const sidebarName = $('username-display');
+    if (sidebarName) sidebarName.textContent = currentProfil.username;
+    if (currentProfil.photoUrl) {
+      const sbImg = $('profile-img');
+      if (sbImg) sbImg.src = currentProfil.photoUrl;
+      sessionStorage.setItem('userPhoto', currentProfil.photoUrl);
+    }
+
+  } catch (err) {
+    console.error(err);
+    showToast('Erreur de chargement du profil: ' + err.message, 'error');
+  } finally {
+    showLoader(false);
+  }
+}
+
+function afficherPhoto(photoUrl, username) {
+  const wrapper = $('photoWrapper');
+  const initiale = (username || '?').charAt(0).toUpperCase();
+
+  if (photoUrl && String(photoUrl).trim() !== '') {
+    wrapper.innerHTML = `
+      <img src="${escapeHtml(photoUrl)}" alt="Photo de profil"
+           onerror="this.outerHTML='<div class=\\'photo-placeholder\\'>${initiale}</div>'">
+      <div class="photo-edit-btn" id="photoEditBtn" title="Changer la photo">
+        <i class="fas fa-camera"></i>
+      </div>
+    `;
+  } else {
+    wrapper.innerHTML = `
+      <div class="photo-placeholder">${escapeHtml(initiale)}</div>
+      <div class="photo-edit-btn" id="photoEditBtn" title="Changer la photo">
+        <i class="fas fa-camera"></i>
+      </div>
+    `;
+  }
+
+  $('photoEditBtn')?.addEventListener('click', () => $('photoInput').click());
+}
+
+/* ============================================================
+   UPLOAD PHOTO
+   ============================================================ */
+$('photoInput')?.addEventListener('change', async function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    showToast('Veuillez sélectionner une image', 'error');
+    return;
+  }
+  if (file.size > 2 * 1024 * 1024) {
+    showToast('Image trop lourde (max 2 Mo)', 'error');
+    return;
+  }
+
+  showLoader(true);
+  try {
+    const base64 = await fileToBase64(file);
+    const base64Data = base64.split(',')[1];
+    const mimeType = file.type;
+
+    const token = getToken();
+
+    await fetch(`${API_URL}?action=uploadphotoprofil&token=${encodeURIComponent(token)}`, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        imageBase64: base64Data,
+        mimeType: mimeType,
+        token: token,
+        utilisateur: currentProfil.username
+      })
+    });
+
+    // mode: no-cors → on recharge après un court délai
+    await new Promise(r => setTimeout(r, 2000));
+
+    const resp2 = await fetch(`${API_URL}?action=getprofilutilisateur&token=${encodeURIComponent(token)}`);
+    const result2 = await resp2.json();
+
+    if (result2.success && result2.data.photoUrl) {
+      currentProfil.photoUrl = result2.data.photoUrl;
+      afficherPhoto(currentProfil.photoUrl, currentProfil.username);
+      showToast('Photo mise à jour !', 'success');
+      // Mise à jour sidebar
+      const sbImg = $('profile-img');
+      if (sbImg) sbImg.src = currentProfil.photoUrl;
+      sessionStorage.setItem('userPhoto', currentProfil.photoUrl);
+    } else {
+      showToast('Photo uploadée, mais impossible de rafraîchir l\'aperçu', 'warning');
+    }
+
+  } catch (err) {
+    console.error(err);
+    showToast('Erreur lors de l\'upload: ' + err.message, 'error');
+  } finally {
+    showLoader(false);
+    e.target.value = '';
+  }
+});
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+/* ============================================================
+   SAUVEGARDE DU PROFIL
+   ============================================================ */
+async function sauvegarderProfil() {
+  const newUsername = $('newUsername').value.trim();
+  const newPassword = $('newPassword').value;
+  const confirmPassword = $('confirmPassword').value;
+
+  if (!newUsername && !newPassword) {
+    showToast('Aucune modification à enregistrer', 'info');
+    return;
+  }
+  if (newUsername && newUsername.length < 3) {
+    showToast('Le nom d\'utilisateur doit contenir au moins 3 caractères', 'error');
+    return;
+  }
+  if (newPassword) {
+    if (newPassword.length < 4) {
+      showToast('Le mot de passe doit contenir au moins 4 caractères', 'error');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      showToast('Les mots de passe ne correspondent pas', 'error');
+      return;
+    }
+  }
+
+  const btn = $('saveBtn');
+  const originalHTML = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enregistrement...';
+  showLoader(true);
+
+  try {
+    const token = getToken();
+    const payload = { token, utilisateur: currentProfil.username };
+    if (newUsername) payload.newUsername = newUsername;
+    if (newPassword) payload.newPassword = newPassword;
+
+    await fetch(`${API_URL}?action=updateprofilutilisateur`, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+
+    await new Promise(r => setTimeout(r, 1500));
+
+    // Vérification
+    const checkResp = await fetch(`${API_URL}?action=getprofilutilisateur&token=${encodeURIComponent(token)}`);
+    const checkResult = await checkResp.json();
+
+    if (checkResult.success) {
+      const updatedUsername = checkResult.data.username;
+
+      showAlert(`Profil mis à jour avec succès !${updatedUsername !== currentProfil.username ? ' Nouveau nom: ' + updatedUsername : ''}`, 'success');
+      showToast('Profil mis à jour', 'success');
+
+      if (updatedUsername !== currentProfil.username) {
+        setTimeout(() => {
+          showToast('Nom d\'utilisateur modifié. Reconnexion nécessaire...', 'warning', 4000);
+          sessionStorage.clear();
+          localStorage.removeItem('utilisateur');
+          localStorage.removeItem('token');
+          setTimeout(() => { window.location.href = 'code.html'; }, 3000);
+        }, 2000);
+      } else {
+        currentProfil.username = updatedUsername;
+        $('username').value = updatedUsername;
+        $('photoInfoName').textContent = updatedUsername;
+        $('newUsername').value = '';
+        $('newPassword').value = '';
+        $('confirmPassword').value = '';
+
+        // Sync sidebar
+        const sn = $('username-display');
+        if (sn) sn.textContent = updatedUsername;
+
+        // Sync sessionStorage
+        sessionStorage.setItem(SESSION_KEYS.USER, updatedUsername);
+        localStorage.setItem(SESSION_KEYS.USER, updatedUsername);
+      }
+    } else {
+      throw new Error(checkResult.message || 'Échec de la mise à jour');
+    }
+  } catch (err) {
+    console.error(err);
+    showAlert('Erreur: ' + err.message, 'error');
+    showToast('Erreur de mise à jour', 'error');
+  } finally {
+    btn.disabled = false;
+    btn.innerHTML = originalHTML;
+    showLoader(false);
+  }
+}
+
+/* ============================================================
+   DÉMARRAGE
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  if (!getToken()) { window.location.href = 'code.html'; return; }
+
+  initTheme();
+  initSidebar();
+  initUserChip();
+
+  // User info dans la sidebar
+  const user = getUser();
+  const sn = $('username-display');
+  if (sn) sn.textContent = user;
+  const pi = $('profile-img');
+  if (pi) {
+    const savedPhoto = sessionStorage.getItem('userPhoto');
+    pi.src = savedPhoto
+      ? savedPhoto
+      : `https://ui-avatars.com/api/?name=${encodeURIComponent(user)}&background=4f46e5&color=fff&bold=true`;
+  }
+
+  // Logout
+  const lb = $('logout-btn');
+  if (lb && !lb.dataset.bound) {
+    lb.dataset.bound = '1';
+    lb.addEventListener('click', handleLogout);
+  }
+
+  chargerProfil();
+});
+
+window.toggleNavSub = toggleNavSub;
+window.togglePassword = togglePassword;
+window.sauvegarderProfil = sauvegarderProfil;
+window.closeToast = closeToast;
+</script>
+<script src="inactivite.js"></script>
+<script src="glass-sidebar-dashboard.js"></script>
+</body>
+</html>

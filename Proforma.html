@@ -1,0 +1,1792 @@
+    <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4361ee">
+<title>VisioPro</title>
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   1. DESIGN TOKENS
+   ============================================================ */
+:root {
+    --brand-50: #eef2ff; --brand-100: #e0e7ff; --brand-200: #c7d2fe;
+    --brand-300: #a5b4fc; --brand-400: #818cf8; --brand-500: #6366f1;
+    --brand-600: #4f46e5; --brand-700: #4338ca; --brand-800: #3730a3; --brand-900: #312e81;
+
+    --n-0: #ffffff; --n-50: #f8fafc; --n-100: #f1f5f9; --n-200: #e2e8f0;
+    --n-300: #cbd5e1; --n-400: #94a3b8; --n-500: #64748b; --n-600: #475569;
+    --n-700: #334155; --n-800: #1e293b; --n-900: #0f172a; --n-950: #020617;
+
+    --success: #10b981; --success-bg: #d1fae5;
+    --warning: #f59e0b; --warning-bg: #fef3c7;
+    --danger:  #ef4444; --danger-bg:  #fee2e2;
+    --info:    #3b82f6; --info-bg:    #dbeafe;
+
+    --violet: #8b5cf6; --pink: #ec4899; --cyan: #06b6d4;
+
+    --bg: #f6f8fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --surface-3: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --text-subtle: #94a3b8;
+
+    --sh-xs: 0 1px 2px rgba(15,23,42,.05);
+    --sh-sm: 0 2px 4px rgba(15,23,42,.06), 0 1px 2px rgba(15,23,42,.04);
+    --sh-md: 0 4px 12px rgba(15,23,42,.08), 0 2px 4px rgba(15,23,42,.04);
+    --sh-lg: 0 12px 24px rgba(15,23,42,.10), 0 4px 8px rgba(15,23,42,.05);
+    --sh-xl: 0 24px 48px rgba(15,23,42,.14), 0 8px 16px rgba(15,23,42,.06);
+    --sh-brand: 0 8px 24px rgba(79,70,229,.25);
+
+    --r-xs: 6px; --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+    --r-xl: 20px; --r-2xl: 24px; --r-full: 9999px;
+
+    --s-1: .25rem; --s-2: .5rem; --s-3: .75rem; --s-4: 1rem;
+    --s-5: 1.25rem; --s-6: 1.5rem; --s-8: 2rem; --s-10: 2.5rem;
+    --s-12: 3rem; --s-16: 4rem;
+
+    --ease: cubic-bezier(.4,0,.2,1);
+    --ease-spring: cubic-bezier(.34,1.56,.64,1);
+    --dur-fast: 150ms;
+    --dur: 250ms;
+    --dur-slow: 400ms;
+
+    --sidebar-w: 264px;
+    --sidebar-w-collapsed: 72px;
+    --header-h: 64px;
+}
+
+html[data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111a2e;
+    --surface-2: #0f172a;
+    --surface-3: #1e293b;
+    --border: #1e293b;
+    --border-strong: #334155;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-subtle: #64748b;
+    --sh-xs: 0 1px 2px rgba(0,0,0,.3);
+    --sh-sm: 0 2px 4px rgba(0,0,0,.4);
+    --sh-md: 0 4px 12px rgba(0,0,0,.5);
+    --sh-lg: 0 12px 24px rgba(0,0,0,.55);
+    --sh-xl: 0 24px 48px rgba(0,0,0,.6);
+}
+
+/* ============================================================
+   2. RESET
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    transition: background var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+img, svg { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: none; cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+:focus-visible { outline: 2px solid var(--brand-500); outline-offset: 2px; border-radius: var(--r-xs); }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--r-full);
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--n-400); background-clip: content-box; }
+
+.hidden { display: none !important; }
+
+/* ============================================================
+   3. APP SHELL
+   ============================================================ */
+.app {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) 1fr;
+    grid-template-rows: var(--header-h) 1fr;
+    grid-template-areas: "sidebar header" "sidebar main";
+    min-height: 100vh;
+    transition: grid-template-columns var(--dur) var(--ease);
+}
+.app.sidebar-collapsed { grid-template-columns: var(--sidebar-w-collapsed) 1fr; }
+
+/* ============================================================
+   4. SIDEBAR
+   ============================================================ */
+.sidebar {
+    grid-area: sidebar;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 50;
+    transition: all var(--dur) var(--ease);
+}
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-4);
+    height: var(--header-h);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+}
+.brand-logo {
+    width: 36px; height: 36px;
+    border-radius: var(--r-md);
+    background: linear-gradient(135deg, var(--brand-500), var(--violet));
+    display: grid; place-items: center;
+    color: #fff; font-weight: 800; font-size: 1rem;
+    flex-shrink: 0;
+    box-shadow: var(--sh-brand);
+    overflow: hidden;
+}
+.brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+.brand-text {
+    font-weight: 800;
+    font-size: 1.05rem;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+    background: linear-gradient(135deg, var(--brand-600), var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: opacity var(--dur) var(--ease);
+}
+.app.sidebar-collapsed .brand-text { opacity: 0; pointer-events: none; }
+
+.sidebar-nav {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: var(--s-3) var(--s-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+}
+.nav-section-label {
+    font-size: .65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--text-subtle);
+    padding: var(--s-3) var(--s-3) var(--s-2);
+    white-space: nowrap;
+    transition: opacity var(--dur) var(--ease);
+}
+.app.sidebar-collapsed .nav-section-label { opacity: 0; }
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-3);
+    border-radius: var(--r-md);
+    color: var(--text-muted);
+    font-size: .875rem;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    transition: all var(--dur-fast) var(--ease);
+    white-space: nowrap;
+    width: 100%;
+    text-align: left;
+    border: 1px solid transparent;
+}
+.nav-item:hover { background: var(--surface-3); color: var(--text); transform: translateX(2px); }
+.nav-item.active {
+    background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+    color: #fff;
+    box-shadow: var(--sh-brand);
+}
+.nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: -8px; top: 50%;
+    transform: translateY(-50%);
+    width: 3px; height: 20px;
+    background: var(--brand-500);
+    border-radius: var(--r-full);
+}
+.nav-icon { width: 20px; height: 20px; display: grid; place-items: center; font-size: .95rem; flex-shrink: 0; }
+.nav-label { flex: 1; transition: opacity var(--dur) var(--ease); }
+.app.sidebar-collapsed .nav-label { opacity: 0; pointer-events: none; }
+.nav-badge {
+    padding: 2px 6px;
+    border-radius: var(--r-full);
+    font-size: .65rem;
+    font-weight: 700;
+    background: var(--success);
+    color: #fff;
+}
+.app.sidebar-collapsed .nav-badge { display: none; }
+
+.nav-sub {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--dur) var(--ease);
+    margin-left: var(--s-6);
+    border-left: 1px solid var(--border);
+    padding-left: var(--s-3);
+}
+.nav-item.open + .nav-sub { grid-template-rows: 1fr; }
+.nav-sub-inner { overflow: hidden; display: flex; flex-direction: column; gap: 2px; padding: var(--s-1) 0; }
+.nav-sub a {
+    display: flex; align-items: center; gap: var(--s-2);
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--r-sm);
+    font-size: .8rem;
+    color: var(--text-muted);
+    transition: all var(--dur-fast) var(--ease);
+}
+.nav-sub a:hover { background: var(--surface-3); color: var(--brand-600); }
+.nav-sub a i { width: 14px; font-size: .7rem; color: var(--brand-400); }
+.app.sidebar-collapsed .nav-sub { display: none; }
+
+.sidebar-footer {
+    flex-shrink: 0;
+    padding: var(--s-3);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+}
+.user-chip {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: var(--s-2);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    transition: background var(--dur-fast) var(--ease);
+    min-width: 0;
+}
+.user-chip:hover { background: var(--surface-3); }
+.user-avatar { position: relative; width: 36px; height: 36px; flex-shrink: 0; }
+.user-avatar img {
+    width: 100%; height: 100%;
+    border-radius: var(--r-full);
+    object-fit: cover;
+    border: 2px solid var(--surface);
+    box-shadow: var(--sh-sm);
+}
+.user-status {
+    position: absolute;
+    bottom: -2px; right: -2px;
+    width: 12px; height: 12px;
+    border-radius: var(--r-full);
+    background: var(--success);
+    border: 2px solid var(--surface);
+    animation: pulseDot 2s ease-in-out infinite;
+}
+@keyframes pulseDot {
+    0%,100% { box-shadow: 0 0 0 0 rgba(16,185,129,.5); }
+    50% { box-shadow: 0 0 0 4px rgba(16,185,129,0); }
+}
+.user-meta { min-width: 0; flex: 1; transition: opacity var(--dur) var(--ease); }
+.app.sidebar-collapsed .user-meta { opacity: 0; pointer-events: none; }
+.user-name { font-size: .85rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role { font-size: .7rem; color: var(--text-subtle); display: flex; align-items: center; gap: 4px; }
+.user-role i { font-size: .5rem; color: var(--success); }
+.btn-icon {
+    width: 36px; height: 36px;
+    display: grid; place-items: center;
+    border-radius: var(--r-md);
+    color: var(--text-muted);
+    transition: all var(--dur-fast) var(--ease);
+    flex-shrink: 0;
+}
+.btn-icon:hover { background: var(--surface-3); color: var(--danger); }
+
+/* ============================================================
+   5. HEADER
+   ============================================================ */
+.header {
+    grid-area: header;
+    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    padding: 0 var(--s-4);
+    position: sticky; top: 0;
+    z-index: 40;
+}
+.btn-menu {
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: var(--r-md);
+    color: var(--text-muted);
+    transition: all var(--dur-fast) var(--ease);
+}
+.btn-menu:hover { background: var(--surface-3); color: var(--text); }
+
+.breadcrumb { display: flex; align-items: center; gap: var(--s-2); font-size: .85rem; color: var(--text-muted); }
+.breadcrumb .current { color: var(--text); font-weight: 600; }
+.breadcrumb i { font-size: .6rem; opacity: .5; }
+.header-spacer { flex: 1; }
+
+.header-actions { display: flex; align-items: center; gap: var(--s-1); }
+.btn-header {
+    width: 40px; height: 40px;
+    display: grid; place-items: center;
+    border-radius: var(--r-md);
+    color: var(--text-muted);
+    position: relative;
+    transition: all var(--dur-fast) var(--ease);
+}
+.btn-header:hover { background: var(--surface-3); color: var(--text); }
+
+/* ============================================================
+   6. MAIN
+   ============================================================ */
+.main {
+    grid-area: main;
+    padding: var(--s-6);
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(100vh - var(--header-h));
+}
+@media (min-width: 1400px) { .main { padding: var(--s-8); } }
+
+.page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--s-4);
+    margin-bottom: var(--s-6);
+    flex-wrap: wrap;
+}
+.page-title {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    background: linear-gradient(135deg, var(--text), var(--brand-600));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+.page-subtitle { font-size: .85rem; color: var(--text-muted); margin-top: var(--s-1); }
+
+
+/* ============================================================
+   8. TOOLBAR
+   ============================================================ */
+.toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: var(--s-3) var(--s-4);
+    margin-bottom: var(--s-4);
+    display: flex;
+    gap: var(--s-3);
+    align-items: center;
+    box-shadow: var(--sh-sm);
+    flex-wrap: wrap;
+}
+.search-wrap { flex: 1; min-width: 200px; position: relative; }
+.search-wrap i {
+    position: absolute; left: var(--s-3); top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-subtle);
+    font-size: .8rem;
+    pointer-events: none;
+}
+.search-input {
+    width: 100%;
+    padding: var(--s-2) var(--s-3) var(--s-2) 34px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: var(--r-full);
+    font-size: .85rem;
+    transition: all var(--dur-fast) var(--ease);
+}
+.search-input:focus {
+    outline: none;
+    background: var(--surface);
+    border-color: var(--brand-400);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-500) 15%, transparent);
+}
+.search-input::placeholder { color: var(--text-subtle); }
+
+.filters-row { display: flex; gap: var(--s-2); align-items: center; flex-wrap: wrap; }
+
+.filter-chip {
+    display: flex;
+    align-items: center;
+    gap: var(--s-1);
+    padding: 0 var(--s-1) 0 var(--s-3);
+    height: 32px;
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: var(--r-full);
+    font-size: .78rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+    white-space: nowrap;
+    position: relative;
+    user-select: none;
+}
+.filter-chip:hover { border-color: var(--border-strong); background: var(--surface); color: var(--text); }
+.filter-chip.active {
+    background: var(--brand-50);
+    border-color: var(--brand-300);
+    color: var(--brand-700);
+}
+html[data-theme="dark"] .filter-chip.active { background: rgba(99,102,241,.15); color: var(--brand-300); }
+.chip-label { font-weight: 500; }
+.chip-val {
+    font-weight: 700;
+    font-size: .76rem;
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: none;
+}
+.filter-chip.active .chip-val { display: inline; }
+.chip-caret {
+    width: 22px; height: 22px;
+    display: grid; place-items: center;
+    border-radius: var(--r-full);
+    font-size: .65rem;
+    color: var(--text-subtle);
+    flex-shrink: 0;
+}
+.filter-chip.active .chip-caret { color: var(--brand-600); }
+
+.chip-drop {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    min-width: 180px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: var(--s-1);
+    z-index: 200;
+    display: none;
+    box-shadow: var(--sh-lg);
+}
+.chip-drop.open { display: block; animation: fadeIn var(--dur-fast) var(--ease); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+.drop-item {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--r-md);
+    font-size: .82rem;
+    cursor: pointer;
+    color: var(--text);
+    transition: background var(--dur-fast) var(--ease);
+}
+.drop-item:hover { background: var(--surface-3); }
+.drop-item.sel { background: var(--brand-50); color: var(--brand-700); font-weight: 600; }
+html[data-theme="dark"] .drop-item.sel { background: rgba(99,102,241,.15); color: var(--brand-300); }
+.drop-item .di-check { margin-left: auto; font-size: .7rem; display: none; }
+.drop-item.sel .di-check { display: inline; }
+
+.drop-date-body {
+    padding: var(--s-2) var(--s-3) var(--s-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    min-width: 200px;
+}
+.drop-date-body label { font-size: .72rem; font-weight: 600; color: var(--text-muted); }
+.drop-date-body input[type=date] {
+    width: 100%;
+    padding: var(--s-2) var(--s-3);
+    background: var(--surface-3);
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    font-size: .8rem;
+    color: var(--text);
+    outline: none;
+}
+.drop-date-body input[type=date]:focus { border-color: var(--brand-400); }
+.drop-date-clear {
+    margin-top: var(--s-1);
+    padding: var(--s-2) var(--s-3);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--r-sm);
+    font-size: .75rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+}
+.drop-date-clear:hover { border-color: var(--danger); color: var(--danger); }
+
+.clear-all-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: .75rem;
+    color: var(--text-subtle);
+    padding: var(--s-2) var(--s-3);
+    border-radius: var(--r-sm);
+    transition: color var(--dur-fast) var(--ease);
+    display: none;
+    white-space: nowrap;
+}
+.clear-all-btn:hover { color: var(--danger); }
+.clear-all-btn.visible { display: inline-flex; align-items: center; gap: var(--s-1); }
+
+.result-count {
+    font-size: .79rem;
+    color: var(--text-subtle);
+    white-space: nowrap;
+    margin-left: auto;
+}
+
+/* ============================================================
+   9. TABLE
+   ============================================================ */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    transition: box-shadow var(--dur) var(--ease);
+    margin-bottom: var(--s-6);
+}
+.card:hover { box-shadow: var(--sh-md); }
+
+.table-wrap, .table-scroll {
+    overflow-x: auto;
+    max-height: calc(100vh - 420px);
+    overflow-y: auto;
+}
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+    font-size: .85rem;
+}
+.table thead {
+    position: sticky; top: 0;
+    background: var(--surface-2);
+    z-index: 5;
+    backdrop-filter: blur(8px);
+}
+.table th {
+    padding: var(--s-3) var(--s-4);
+    text-align: left;
+    font-weight: 700;
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--text-muted);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: color var(--dur-fast) var(--ease);
+}
+.table th:hover { color: var(--brand-600); }
+.table th.sortable::after {
+    content: '\f0dc';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    margin-left: var(--s-2);
+    opacity: .3;
+    font-size: .65rem;
+}
+.table th.sort-asc::after { content: '\f0de'; opacity: 1; color: var(--brand-600); }
+.table th.sort-desc::after { content: '\f0dd'; opacity: 1; color: var(--brand-600); }
+.table td {
+    padding: var(--s-3) var(--s-4);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+}
+.table tbody tr { transition: background var(--dur-fast) var(--ease); }
+.table tbody tr:hover { background: var(--surface-2); }
+.table tbody tr:hover td { color: var(--text); }
+
+.td-date { font-variant-numeric: tabular-nums; font-size: .8rem; }
+.td-amount { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--text); }
+.td-amount.strong { color: var(--text); font-weight: 800; }
+
+.text-center { text-align: center; }
+.text-end { text-align: right; }
+
+/* Badges */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-1);
+    padding: 3px 10px;
+    border-radius: var(--r-full);
+    font-size: .72rem;
+    font-weight: 700;
+}
+.badge-success { background: var(--success-bg); color: #047857; }
+.badge-danger { background: var(--danger-bg); color: #b91c1c; }
+.badge-warning { background: var(--warning-bg); color: #92400e; }
+.badge-info { background: var(--info-bg); color: #1e40af; }
+html[data-theme="dark"] .badge-success { background: rgba(16,185,129,.15); color: #6ee7b7; }
+html[data-theme="dark"] .badge-danger { background: rgba(239,68,68,.15); color: #fca5a5; }
+html[data-theme="dark"] .badge-warning { background: rgba(245,158,11,.15); color: #fcd34d; }
+html[data-theme="dark"] .badge-info { background: rgba(59,130,246,.15); color: #93c5fd; }
+
+.empty-state {
+    padding: var(--s-12) var(--s-4);
+    text-align: center;
+    color: var(--text-subtle);
+}
+.empty-state i { font-size: 2rem; display: block; margin-bottom: var(--s-3); opacity: .4; }
+
+.loading-state {
+    padding: var(--s-10) var(--s-4);
+    text-align: center;
+    color: var(--text-subtle);
+}
+.spinner {
+    width: 28px; height: 28px;
+    border: 3px solid var(--border);
+    border-top-color: var(--brand-500);
+    border-radius: var(--r-full);
+    animation: spin 1s linear infinite;
+    margin: 0 auto var(--s-3);
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Pager */
+.pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--s-3) var(--s-4);
+    font-size: .8rem;
+    color: var(--text-muted);
+    gap: var(--s-2);
+    flex-wrap: wrap;
+    border-top: 1px solid var(--border);
+    background: var(--surface-2);
+}
+.pager-info { font-variant-numeric: tabular-nums; }
+.pager-actions { display: flex; gap: var(--s-2); }
+
+/* ============================================================
+   10. BOUTONS
+   ============================================================ */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: var(--s-2) var(--s-4);
+    border-radius: var(--r-md);
+    font-size: .85rem;
+    font-weight: 600;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all var(--dur-fast) var(--ease);
+    white-space: nowrap;
+    font-family: inherit;
+}
+.btn:disabled { opacity: .5; cursor: not-allowed; transform: none !important; }
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(79,70,229,.25);
+}
+.btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(79,70,229,.35);
+}
+.btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+.btn-secondary:hover:not(:disabled) {
+    background: var(--surface-3);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+}
+
+/* ============================================================
+   11. TOASTS
+   ============================================================ */
+.toast-zone {
+    position: fixed;
+    top: var(--s-4); right: var(--s-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    z-index: 10000;
+    pointer-events: none;
+    max-width: 380px;
+}
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--s-3);
+    padding: var(--s-3) var(--s-4);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--toast-color, var(--brand-500));
+    border-radius: var(--r-md);
+    box-shadow: var(--sh-lg);
+    pointer-events: auto;
+    animation: toastIn var(--dur) var(--ease-spring);
+    position: relative;
+    overflow: hidden;
+    max-width: 380px;
+    font-size: .85rem;
+}
+.toast::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 2px; width: 100%;
+    background: var(--toast-color, var(--brand-500));
+    animation: progress 4s linear forwards;
+}
+@keyframes toastIn {
+    from { opacity: 0; transform: translateX(100%); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes progress { from { width: 100%; } to { width: 0%; } }
+.toast-icon {
+    width: 32px; height: 32px;
+    border-radius: var(--r-full);
+    background: color-mix(in srgb, var(--toast-color) 15%, transparent);
+    color: var(--toast-color, var(--brand-500));
+    display: grid; place-items: center;
+    font-size: .85rem;
+    flex-shrink: 0;
+}
+.toast-msg { flex: 1; min-width: 0; color: var(--text); }
+.toast-dismiss {
+    width: 24px; height: 24px;
+    display: grid; place-items: center;
+    border-radius: var(--r-sm);
+    color: var(--text-subtle);
+    font-size: .7rem;
+    transition: all var(--dur-fast) var(--ease);
+}
+.toast-dismiss:hover { background: var(--surface-3); color: var(--text); }
+
+.toast.success { --toast-color: var(--success); }
+.toast.error { --toast-color: var(--danger); }
+.toast.warning { --toast-color: var(--warning); }
+.toast.info { --toast-color: var(--info); }
+
+/* ============================================================
+   12. MOBILE NAV
+   ============================================================ */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: color-mix(in srgb, var(--surface) 95%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: var(--s-2) var(--s-3) calc(var(--s-2) + env(safe-area-inset-bottom, 0px));
+    z-index: 90;
+    justify-content: space-around;
+    align-items: center;
+}
+.mob-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: var(--s-2);
+    border-radius: var(--r-md);
+    color: var(--text-muted);
+    font-size: .6rem;
+    font-weight: 600;
+    flex: 1;
+    max-width: 80px;
+    transition: all var(--dur-fast) var(--ease);
+}
+.mob-item i { font-size: 1rem; }
+.mob-item.active { color: var(--brand-600); background: var(--brand-50); }
+html[data-theme="dark"] .mob-item.active { background: rgba(99,102,241,.15); color: var(--brand-300); }
+
+/* ============================================================
+   13. RESPONSIVE
+   ============================================================ */
+@media (max-width: 1024px) {
+    .app { grid-template-columns: var(--sidebar-w-collapsed) 1fr; }
+    .app .brand-text, .app .nav-label, .app .nav-section-label,
+    .app .user-meta, .app .nav-badge { opacity: 0; pointer-events: none; }
+    .app .nav-sub { display: none; }
+}
+@media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+    .app { grid-template-columns: 1fr; grid-template-areas: "header" "main"; }
+    .sidebar {
+        position: fixed;
+        top: 0; left: 0;
+        width: var(--sidebar-w);
+        height: 100vh;
+        transform: translateX(-100%);
+        transition: transform var(--dur) var(--ease);
+        z-index: 100;
+        box-shadow: var(--sh-xl);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar .brand-text, .sidebar .nav-label, .sidebar .nav-section-label,
+    .sidebar .user-meta, .sidebar .nav-badge { opacity: 1; pointer-events: auto; }
+    .sidebar .nav-sub { display: block; }
+    .sidebar-backdrop {
+        position: fixed; inset: 0;
+        background: rgba(15,23,42,.5);
+        backdrop-filter: blur(4px);
+        z-index: 99;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity var(--dur) var(--ease);
+    }
+    .sidebar-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .main { padding: var(--s-4); padding-bottom: 90px; }
+    .toolbar { flex-direction: column; align-items: stretch; }
+    .search-wrap { min-width: unset; }
+    .filters-row { flex-wrap: wrap; }
+    .result-count { margin-left: 0; }
+    .table { min-width: 900px; }
+    .mobile-nav { display: flex; }
+    .toast-zone { max-width: 90%; right: .5rem; top: .5rem; }
+}
+@media (max-width: 480px) {
+    .kpi-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+.pdf-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding: .35rem .7rem;
+    background: var(--danger-bg);
+    color: var(--danger);
+    border-radius: var(--r-sm);
+    font-size: .78rem;
+    font-weight: 600;
+    transition: all var(--dur-fast) var(--ease);
+    text-decoration: none;
+    white-space: nowrap;
+}
+.pdf-link:hover {
+    background: var(--danger);
+    color: #fff;
+    transform: translateY(-1px);
+}
+html[data-theme="dark"] .pdf-link {
+    background: rgba(239,68,68,.15);
+    color: #fca5a5;
+}
+html[data-theme="dark"] .pdf-link:hover {
+    background: var(--danger);
+    color: #fff;
+}
+</style>
+</head>
+<body>
+
+<!-- TOASTS -->
+<div class="toast-zone" id="toast-zone"></div>
+
+<!-- ===== APP SHELL ===== -->
+<div class="app" id="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+        <div class="sidebar-brand">
+            <div class="brand-logo">
+                <img src="logoAppli.png" alt="VisioPro" onerror="this.style.display='none';this.parentElement.textContent='V';">
+            </div>
+            <div class="brand-text">VisioPro</div>
+        </div>
+
+        <nav class="sidebar-nav" role="navigation">
+            <div class="nav-section-label">Général</div>
+
+            <div class="nav-item" data-nav="dashboard" onclick="toggleNavSub(this)">
+                <span class="nav-icon"><i class="fas fa-chart-pie"></i></span>
+                <span class="nav-label">Tableau de bord</span>
+                <i class="fas fa-chevron-down" style="font-size:.6rem;opacity:.6;"></i>
+            </div>
+            <div class="nav-sub">
+                <div class="nav-sub-inner">
+                    <a href="Accueil.html"><i class="fas fa-home"></i>Accueil</a>
+                </div>
+            </div>
+
+            <div class="nav-section-label">Activité</div>
+
+            <div class="nav-item" data-nav="deals" onclick="toggleNavSub(this)">
+                <span class="nav-icon"><i class="fas fa-handshake"></i></span>
+                <span class="nav-label">Deals</span>
+                <i class="fas fa-chevron-down" style="font-size:.6rem;opacity:.6;"></i>
+            </div>
+            
+     <div class="nav-sub">
+    <div class="nav-sub-inner">
+        <a href="Data.html"><i class="fas fa-users"></i>Clients</a>
+        <a href="prospect.html"><i class="fas fa-user-plus"></i>Prospects</a>
+        <div class="nav-item active" data-nav="proforma" onclick="window.location.href='Proforma.html'">
+            <span class="nav-icon"><i class="fas fa-file-invoice"></i></span>
+            <span class="nav-label">Proforma</span>
+        </div>
+    </div>
+</div>
+            <div class="nav-item" data-nav="stock" onclick="window.location.href='Stock.html'">
+                <span class="nav-icon"><i class="fas fa-boxes-stacked"></i></span>
+                <span class="nav-label">Stock</span>
+            </div>
+
+            <div class="nav-item" data-nav="assurances" onclick="window.location.href='Facturation.html'">
+                <span class="nav-icon"><i class="fas fa-shield-halved"></i></span>
+                <span class="nav-label">Assurances</span>
+            </div>
+
+            <div class="nav-item" data-nav="caisse" onclick="window.location.href='Caisse.html'">
+                <span class="nav-icon"><i class="fas fa-cash-register"></i></span>
+                <span class="nav-label">Caisse</span>
+            </div>
+
+            <div class="nav-section-label">Système</div>
+
+            <div class="nav-item" data-nav="admin" onclick="window.location.href='Admin.html'">
+                <span class="nav-icon"><i class="fas fa-user-cog"></i></span>
+                <span class="nav-label">Admin</span>
+                <span class="nav-badge">Admin</span>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-chip" title="Mon profil" id="userChip" role="button" tabindex="0" aria-label="Ouvrir les paramètres du profil">
+                <div class="user-avatar">
+                    <img src="" alt="" id="profile-img">
+                    <span class="user-status"></span>
+                </div>
+                <div class="user-meta">
+                    <div class="user-name" id="username-display-sidebar">—</div>
+                    <div class="user-role"><i class="fas fa-circle"></i> actif</div>
+                </div>
+            </div>
+            <button class="btn-icon" id="logout-btn" title="Déconnexion" aria-label="Déconnexion">
+                <i class="fas fa-right-from-bracket"></i>
+            </button>
+        </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <button class="btn-menu" id="btnMenu" aria-label="Menu">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="breadcrumb" aria-label="Fil d'ariane">
+            <span>VisioPro</span>
+            <i class="fas fa-chevron-right"></i>
+            <span>Activité</span>
+            <i class="fas fa-chevron-right"></i>
+            <span class="current">Proforma</span>
+        </nav>
+
+        <div class="header-spacer"></div>
+
+        <div class="header-actions">
+            <button class="btn-header" id="themeToggle" title="Thème" aria-label="Changer le thème">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main" role="main">
+
+        <div class="page-head">
+            <div>
+                <h1 class="page-title">Proforma</h1>
+                <p class="page-subtitle">Historique des proformas enregistrées</p>
+            </div>
+            <div class="filters-row">
+                <button class="btn btn-secondary" id="refreshBtn"><i class="fas fa-sync-alt"></i> Actualiser</button>
+            </div>
+        </div>
+
+        <!-- TOOLBAR -->
+        <div class="toolbar">
+            <div class="search-wrap">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" id="search" placeholder="Rechercher…">
+            </div>
+            <div class="filters-row" id="filters-row">
+                <!-- Chips générés dynamiquement + chip date fixe -->
+                <div class="filter-chip" id="chip-date" onclick="toggleChip('date')">
+                    <span class="chip-label">Date</span>
+                    <span class="chip-val" id="chip-date-val">Toutes</span>
+                    <span class="chip-caret"><i class="fas fa-chevron-down"></i></span>
+                    <div class="chip-drop" id="chip-date-drop">
+                        <div class="drop-date-body">
+                            <label>Du</label>
+                            <input type="date" id="date-from" onchange="applyFilters()">
+                            <label>Au</label>
+                            <input type="date" id="date-to" onchange="applyFilters()">
+                            <button class="drop-date-clear" onclick="clearDates()">Effacer les dates</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="clear-all-btn" id="clear-all" onclick="resetFilters()"><i class="fas fa-times"></i> Effacer tout</button>
+                <span class="result-count" id="result-count">0 résultat(s)</span>
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="card">
+            <div class="table-scroll">
+                <table class="table" id="proformaTable">
+                    <thead>
+                        <tr id="thead"></tr>
+                    </thead>
+                    <tbody id="tbody">
+                        <tr><td><div class="loading-state"><div class="spinner"></div>Chargement...</div></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="pager">
+                <span class="pager-info" id="pager-info">Page 1 sur 1</span>
+                <div class="pager-actions">
+                    <button class="btn btn-secondary" id="prevBtn" disabled><i class="fas fa-chevron-left"></i> Précédent</button>
+                    <button class="btn btn-secondary" id="nextBtn" disabled>Suivant <i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- MOBILE NAV -->
+<nav class="mobile-nav" id="mobile-nav">
+    <button class="mob-item" onclick="window.location.href='Accueil.html'"><i class="fas fa-home"></i> Accueil</button>
+    <button class="mob-item active"><i class="fas fa-file-invoice"></i> Proforma</button>
+    <button class="mob-item" onclick="window.location.href='Caisse.html'"><i class="fas fa-cash-register"></i> Caisse</button>
+</nav>
+
+<script>
+(function() {
+    "use strict";
+
+    // ============================================================
+    // CONFIGURATION
+    // ============================================================
+    const CONFIG = {
+        API_URL: 'https://script.google.com/macros/s/AKfycbzFmMSBTBdw8_DcCC1R0Oice_ecTCrggK4Gp59elsQSwhwdRjuuweo18_z79nTZUv6pgA/exec',
+        SESSION_KEYS: { USER: 'utilisateur', TOKEN: 'apiToken' },
+        PER_PAGE: 15
+    };
+
+    // ============================================================
+    // RÈGLES DE DÉTECTION DE TYPE (basées sur le nom du header)
+    // ============================================================
+    const TYPE_RULES = [
+        { type: 'link',    test: /lien|pdf|url|fichier|document|drive/i },
+        { type: 'money',   test: /montant|pay|reste|prix|ca\s*periode|solde|total|ttc/i },
+        { type: 'percent', test: /%|pourcent|taux/i },
+        { type: 'date',    test: /date|le\b|echeance|debut|fin|prev/i },
+        { type: 'qty',     test: /^qt|quantit|nb|nbs/i },
+        { type: 'id',      test: /id|num[eé]ro|ref|proforma\s*n/i }
+    ];
+
+    function detectType(header) {
+        const h = String(header || '');
+        for (const rule of TYPE_RULES) {
+            if (rule.test.test(h)) return rule.type;
+        }
+        return 'text';
+    }
+
+    function isStatusHeader(header) {
+        return /statut|status|etat|état/i.test(String(header || ''));
+    }
+
+    // ============================================================
+    // TOKEN MANAGER
+    // ============================================================
+    const TokenManager = {
+        getToken() {
+            return sessionStorage.getItem(CONFIG.SESSION_KEYS.TOKEN)
+                || localStorage.getItem(CONFIG.SESSION_KEYS.TOKEN);
+        },
+        getUser() {
+            return sessionStorage.getItem(CONFIG.SESSION_KEYS.USER)
+                || localStorage.getItem(CONFIG.SESSION_KEYS.USER)
+                || 'Utilisateur';
+        },
+        isAuthenticated() {
+            const t = this.getToken();
+            return t && t !== 'undefined' && t !== 'null';
+        },
+        redirectToLogin() {
+            sessionStorage.removeItem(CONFIG.SESSION_KEYS.TOKEN);
+            sessionStorage.removeItem(CONFIG.SESSION_KEYS.USER);
+            window.location.href = 'code.html';
+        },
+        checkAndRedirect() {
+            if (!this.isAuthenticated()) { this.redirectToLogin(); return false; }
+            return true;
+        }
+    };
+
+    // ============================================================
+    // ÉTAT GLOBAL
+    // ============================================================
+    const STATE = {
+        headers: [],          // headers renvoyés par l'API
+        columns: [],          // [{ name, type, isStatus, index }]
+        all: [],              // tableau d'objets { header: value }
+        view: [],
+        page: 1,
+        sortCol: 0,
+        sortDir: -1,
+        search: '',
+        dateFrom: '',
+        dateTo: '',
+        chipFilters: {},      // { headerName: value }
+        toastId: 0
+    };
+
+    // ============================================================
+    // UTILITAIRES
+    // ============================================================
+    const Utils = {
+        escapeHtml: (str) => {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/[&<>"']/g, c => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[c]));
+        },
+        formatCurrency: (v) => {
+            const n = Number(v);
+            if (!isFinite(n)) return '0 FCFA';
+            return Math.round(n).toLocaleString('fr-FR') + ' FCFA';
+        },
+        formatNumber: (v, decimals = 2) => {
+            const n = Number(v);
+            if (!isFinite(n)) return '0';
+            return n.toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: decimals });
+        },
+        formatDate: (v) => {
+            if (!v) return '-';
+            const d = new Date(v);
+            if (isNaN(d.getTime())) return String(v);
+            return d.toLocaleDateString('fr-FR');
+        },
+        toISODate: (v) => {
+            if (!v) return '';
+            const d = new Date(v);
+            if (isNaN(d.getTime())) return '';
+            return d.toISOString().split('T')[0];
+        },
+        formatPercent: (v) => {
+            const n = Number(v);
+            if (!isFinite(n)) return '0 %';
+            return n.toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' %';
+        },
+        showToast: (message, type = 'info', duration = 5000) => {
+            const container = document.getElementById('toast-zone');
+            if (!container) return;
+            const id = `toast-${STATE.toastId++}`;
+            const icons = { success: 'check', error: 'xmark', warning: 'exclamation', info: 'info' };
+            const titles = { success: 'Succès', error: 'Erreur', warning: 'Attention', info: 'Info' };
+            const el = document.createElement('div');
+            el.className = `toast ${type}`;
+            el.id = id;
+            el.innerHTML = `
+                <span class="toast-icon"><i class="fas fa-${icons[type] || 'info'}"></i></span>
+                <span class="toast-msg"><strong>${titles[type] || 'Info'}</strong><br>${Utils.escapeHtml(message)}</span>
+                <button class="toast-dismiss" onclick="closeToast('${id}')"><i class="fas fa-times"></i></button>
+            `;
+            container.appendChild(el);
+            setTimeout(() => closeToast(id), duration);
+        }
+    };
+
+    window.closeToast = function(id) {
+        const el = document.getElementById(id);
+        if (el) {
+            el.style.animation = 'toastIn .25s ease-out reverse';
+            setTimeout(() => el.remove(), 250);
+        }
+    };
+
+    // ============================================================
+    // API
+    // ============================================================
+    const API = {
+        async fetchData(action) {
+            if (!TokenManager.checkAndRedirect()) return null;
+            const token = TokenManager.getToken();
+            const url = `${CONFIG.API_URL}?action=${encodeURIComponent(action)}&token=${encodeURIComponent(token)}`;
+            const resp = await fetch(url, { cache: 'no-store' });
+            if (!resp.ok) throw new Error(`Erreur HTTP: ${resp.status}`);
+            const data = await resp.json();
+            if (data.success === false) {
+                if (/session/i.test(data.message || '')) {
+                    TokenManager.redirectToLogin();
+                }
+                throw new Error(data.message || 'Erreur serveur');
+            }
+            return data;
+        }
+    };
+
+    // ============================================================
+    // CONSTRUCTION DYNAMIQUE DES COLONNES
+    // ============================================================
+    function buildColumns(headers) {
+        STATE.headers = headers.slice();
+        STATE.columns = headers.map((h, i) => ({
+            name: h,
+            index: i,
+            type: detectType(h),
+            isStatus: isStatusHeader(h)
+        }));
+    }
+
+    // ============================================================
+    // CHARGEMENT
+    // ============================================================
+    async function loadProformas() {
+        const tbody = document.getElementById('tbody');
+        tbody.innerHTML = `<tr><td><div class="loading-state"><div class="spinner"></div>Chargement...</div></td></tr>`;
+        document.getElementById('refreshBtn').disabled = true;
+
+        try {
+            const data = await API.fetchData('importhistprofoma');
+            if (!data || !data.data) throw new Error('Structure de réponse invalide');
+
+            // Headers renvoyés par l'API (fallback si absents)
+            const headers = Array.isArray(data.data.headers) && data.data.headers.length
+                ? data.data.headers
+                : [];
+            const rows = Array.isArray(data.data.rows) ? data.data.rows : [];
+
+            // Si l'API ne renvoie pas de headers, on en génère
+            const finalHeaders = headers.length
+                ? headers
+                : (rows[0] ? rows[0].map((_, i) => `Colonne ${i + 1}`) : []);
+
+            buildColumns(finalHeaders);
+
+            // Conversion en objets
+            STATE.all = rows.map(r => {
+                const obj = {};
+                STATE.columns.forEach(c => { obj[c.name] = r[c.index] !== undefined ? r[c.index] : ''; });
+                return obj;
+            });
+
+            buildDynamicChips();
+            applyFilters();
+            Utils.showToast(`${STATE.all.length} ligne(s) chargée(s)`, 'success');
+        } catch (e) {
+            console.error('Erreur chargement:', e);
+            tbody.innerHTML = `<tr><td>
+                <div class="empty-state">
+                    <i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i>
+                    <p>Chargement impossible : ${Utils.escapeHtml(e.message)}</p>
+                    <button class="btn btn-primary" onclick="loadProformas()" style="margin-top:.75rem;">
+                        <i class="fas fa-redo"></i> Réessayer
+                    </button>
+                </div>
+            </td></tr>`;
+            Utils.showToast('Erreur de chargement : ' + e.message, 'error');
+        } finally {
+            document.getElementById('refreshBtn').disabled = false;
+        }
+    }
+
+    // ============================================================
+    // CHIPS DYNAMIQUES — un chip par colonne "texte à faible cardinalité"
+    // ============================================================
+    function buildDynamicChips() {
+        const row = document.getElementById('filters-row');
+        // On garde le chip date (déjà dans le HTML) + on retire les anciens chips dynamiques
+        row.querySelectorAll('.filter-chip.dynamic').forEach(el => el.remove());
+        STATE.chipFilters = {};
+
+        // On place les chips dynamiques avant le chip date
+        const dateChip = document.getElementById('chip-date');
+
+        STATE.columns.forEach(c => {
+            if (c.type !== 'text' && c.type !== 'id') return;
+            const values = [...new Set(STATE.all.map(r => String(r[c.name] || '').trim()).filter(Boolean))];
+            // On affiche un chip si la colonne a entre 2 et 30 valeurs distinctes
+            if (values.length < 2 || values.length > 30) return;
+
+            const chipId = 'dyn-' + c.name.replace(/[^a-zA-Z0-9]/g, '_');
+            const chip = document.createElement('div');
+            chip.className = 'filter-chip dynamic';
+            chip.id = `chip-${chipId}`;
+            chip.innerHTML = `
+                <span class="chip-label">${Utils.escapeHtml(c.name)}</span>
+                <span class="chip-val" id="chip-${chipId}-val">Tous</span>
+                <span class="chip-caret"><i class="fas fa-chevron-down"></i></span>
+                <div class="chip-drop" id="chip-${chipId}-drop"></div>
+            `;
+            chip.addEventListener('click', (e) => {
+                if (e.target.closest('.chip-drop')) return;
+                toggleChip(chipId);
+            });
+
+            // Remplir le dropdown
+            const drop = chip.querySelector('.chip-drop');
+            const opts = [{ value: '', label: 'Tous' }, ...values.map(v => ({ value: v, label: v }))];
+            drop.innerHTML = opts.map(opt => `
+                <div class="drop-item ${STATE.chipFilters[c.name] === opt.value ? 'sel' : ''}"
+                     data-value="${Utils.escapeHtml(opt.value)}">
+                    ${Utils.escapeHtml(opt.label)}
+                    <span class="di-check"><i class="fas fa-check"></i></span>
+                </div>
+            `).join('');
+
+            drop.querySelectorAll('.drop-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const val = item.dataset.value;
+                    STATE.chipFilters[c.name] = val;
+                    const valEl = chip.querySelector('.chip-val');
+                    valEl.textContent = val || 'Tous';
+                    valEl.style.display = val ? 'inline' : 'none';
+                    chip.classList.toggle('active', !!val);
+                    drop.querySelectorAll('.drop-item').forEach(d => d.classList.toggle('sel', d.dataset.value === val));
+                    closeAllChips();
+                    applyFilters();
+                    updateClearAllButton();
+                });
+            });
+
+            if (dateChip) row.insertBefore(chip, dateChip);
+            else row.appendChild(chip);
+        });
+    }
+
+    // ============================================================
+    // CHIPS HELPERS
+    // ============================================================
+    window.toggleChip = function(chipId) {
+        const chip = document.getElementById(`chip-${chipId}`);
+        if (!chip) return;
+        const drop = chip.querySelector('.chip-drop');
+        if (drop) {
+            const wasOpen = drop.classList.contains('open');
+            closeAllChips();
+            if (!wasOpen) {
+                drop.classList.add('open');
+                chip.classList.add('active');
+            }
+        }
+    };
+
+    function closeAllChips() {
+        document.querySelectorAll('.chip-drop.open').forEach(d => d.classList.remove('open'));
+        document.querySelectorAll('.filter-chip').forEach(c => {
+            const val = c.querySelector('.chip-val');
+            if (val && (!val.textContent || val.textContent === 'Tous' || val.textContent === 'Toutes' || val.textContent === '')) {
+                c.classList.remove('active');
+            }
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.filter-chip')) closeAllChips();
+    });
+
+    window.clearDates = function() {
+        STATE.dateFrom = '';
+        STATE.dateTo = '';
+        document.getElementById('date-from').value = '';
+        document.getElementById('date-to').value = '';
+        const valEl = document.getElementById('chip-date-val');
+        const chip = document.getElementById('chip-date');
+        if (valEl) { valEl.textContent = 'Toutes'; valEl.style.display = 'none'; }
+        if (chip) chip.classList.remove('active');
+        applyFilters();
+        updateClearAllButton();
+    };
+
+    function updateClearAllButton() {
+        const btn = document.getElementById('clear-all');
+        if (!btn) return;
+        const hasChipFilter = Object.values(STATE.chipFilters).some(v => v);
+        const hasFilter = !!STATE.search || !!STATE.dateFrom || !!STATE.dateTo || hasChipFilter;
+        btn.classList.toggle('visible', hasFilter);
+    }
+
+    // ============================================================
+    // FILTRES
+    // ============================================================
+    window.applyFilters = function() {
+        STATE.search = (document.getElementById('search').value || '').trim().toLowerCase();
+        STATE.dateFrom = document.getElementById('date-from').value || '';
+        STATE.dateTo = document.getElementById('date-to').value || '';
+
+        // Chip date
+        const dateVal = document.getElementById('chip-date-val');
+        const dateChip = document.getElementById('chip-date');
+        if (STATE.dateFrom || STATE.dateTo) {
+            const label = [STATE.dateFrom, STATE.dateTo].filter(Boolean).join(' → ');
+            if (dateVal) { dateVal.textContent = label; dateVal.style.display = 'inline'; }
+            if (dateChip) dateChip.classList.add('active');
+        } else {
+            if (dateVal) { dateVal.textContent = 'Toutes'; dateVal.style.display = 'none'; }
+            if (dateChip) dateChip.classList.remove('active');
+        }
+
+        // Colonnes de recherche textuelles
+        const textCols = STATE.columns.filter(c => c.type === 'text' || c.type === 'id').map(c => c.name);
+        // Colonne de date principale pour le filtre date (1ère colonne date)
+        const mainDateCol = (STATE.columns.find(c => c.type === 'date') || {}).name;
+
+        STATE.view = STATE.all.filter(r => {
+            // Recherche texte
+            if (STATE.search) {
+                const found = textCols.some(col =>
+                    String(r[col] || '').toLowerCase().includes(STATE.search)
+                );
+                if (!found) return false;
+            }
+
+            // Chips par colonne
+            for (const [col, val] of Object.entries(STATE.chipFilters)) {
+                if (val && String(r[col] || '') !== val) return false;
+            }
+
+            // Plage de dates (sur la 1ère colonne date)
+            if (mainDateCol && (STATE.dateFrom || STATE.dateTo)) {
+                const d = Utils.toISODate(r[mainDateCol]);
+                if (STATE.dateFrom && d && d < STATE.dateFrom) return false;
+                if (STATE.dateTo && d && d > STATE.dateTo) return false;
+            }
+
+            return true;
+        });
+
+        STATE.page = 1;
+        render();
+        updateClearAllButton();
+    };
+
+    window.resetFilters = function() {
+        document.getElementById('search').value = '';
+        STATE.search = '';
+        STATE.dateFrom = '';
+        STATE.dateTo = '';
+        document.getElementById('date-from').value = '';
+        document.getElementById('date-to').value = '';
+
+        // Reset chips dynamiques
+        Object.keys(STATE.chipFilters).forEach(k => { STATE.chipFilters[k] = ''; });
+        document.querySelectorAll('.filter-chip.dynamic').forEach(chip => {
+            chip.classList.remove('active');
+            const valEl = chip.querySelector('.chip-val');
+            if (valEl) { valEl.textContent = 'Tous'; valEl.style.display = 'none'; }
+            chip.querySelectorAll('.drop-item').forEach(d => d.classList.toggle('sel', d.dataset.value === ''));
+        });
+
+        // Reset chip date
+        const dateVal = document.getElementById('chip-date-val');
+        if (dateVal) { dateVal.textContent = 'Toutes'; dateVal.style.display = 'none'; }
+        document.getElementById('chip-date')?.classList.remove('active');
+
+        applyFilters();
+        Utils.showToast('Filtres réinitialisés', 'success');
+    };
+
+    // ============================================================
+    // RENDU DYNAMIQUE DU TABLEAU
+    // ============================================================
+    function render() {
+        const cols = STATE.columns;
+        if (!cols.length) return;
+
+        // Tri
+        const sortColName = cols[STATE.sortCol]?.name;
+        const dir = STATE.sortDir;
+        if (sortColName) {
+            const colType = cols[STATE.sortCol].type;
+            STATE.view.sort((a, b) => {
+                const va = a[sortColName];
+                const vb = b[sortColName];
+                if (colType === 'date') {
+                    const da = new Date(va).getTime() || 0;
+                    const db = new Date(vb).getTime() || 0;
+                    return (da - db) * dir;
+                }
+                if (colType === 'money' || colType === 'percent' || colType === 'qty') {
+                    return ((Number(va) || 0) - (Number(vb) || 0)) * dir;
+                }
+                return String(va ?? '').localeCompare(String(vb ?? ''), 'fr', { numeric: true }) * dir;
+            });
+        }
+
+        // En-têtes
+        const thead = document.getElementById('thead');
+        thead.innerHTML = cols.map((c, i) => {
+            const numeric = c.type === 'money' || c.type === 'percent' || c.type === 'qty';
+            let cls = 'sortable';
+            if (numeric) cls += ' text-end';
+            if (i === STATE.sortCol) cls += dir > 0 ? ' sort-asc' : ' sort-desc';
+            return `<th class="${cls}" onclick="sortBy(${i})">${Utils.escapeHtml(c.name)}</th>`;
+        }).join('');
+
+        // Pagination
+        const totalPages = Math.max(1, Math.ceil(STATE.view.length / CONFIG.PER_PAGE));
+        if (STATE.page > totalPages) STATE.page = totalPages;
+        const start = (STATE.page - 1) * CONFIG.PER_PAGE;
+        const rows = STATE.view.slice(start, start + CONFIG.PER_PAGE);
+
+        // Corps
+        const tbody = document.getElementById('tbody');
+        if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="${cols.length}">
+                <div class="empty-state"><i class="fas fa-inbox"></i>Aucune donnée trouvée</div>
+            </td></tr>`;
+        } else {
+            tbody.innerHTML = rows.map(r => {
+                return '<tr>' + cols.map((c) => {
+                    const v = r[c.name];
+                    return `<td class="${cellClass(c)}">${renderCell(v, c)}</td>`;
+                }).join('') + '</tr>';
+            }).join('');
+        }
+
+        // Pager
+        document.getElementById('pager-info').textContent =
+            `Page ${STATE.page} sur ${totalPages} — ${STATE.view.length} résultat(s)`;
+        document.getElementById('prevBtn').disabled = STATE.page <= 1;
+        document.getElementById('nextBtn').disabled = STATE.page >= totalPages;
+
+        // Compteur
+        document.getElementById('result-count').textContent = `${STATE.view.length} résultat(s)`;
+    }
+
+    function cellClass(col) {
+        const classes = [];
+        if (col.type === 'money') classes.push('td-amount', 'text-end');
+        if (col.type === 'percent' || col.type === 'qty') classes.push('text-end');
+        if (col.type === 'date') classes.push('td-date');
+        return classes.join(' ');
+    }
+
+    function renderCell(value, col) {
+        if (value === null || value === undefined || value === '') return '-';
+
+        // Liens (PDF, Drive, etc.) → ouverture dans un nouvel onglet
+        if (col.type === 'link') {
+            const url = String(value).trim();
+            if (/^https?:\/\//i.test(url)) {
+                const driveMatch = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+                const label = driveMatch ? `PDF ${driveMatch[1].slice(0, 8)}…` : 'Ouvrir';
+                return `<a href="${Utils.escapeHtml(url)}" target="_blank" rel="noopener noreferrer"
+                           class="pdf-link" title="${Utils.escapeHtml(url)}">
+                           <i class="fas fa-file-pdf"></i> ${label}
+                        </a>`;
+            }
+            return Utils.escapeHtml(url);
+        }
+
+        // Statut → badge coloré
+        if (col.isStatus) {
+            const s = String(value).toLowerCase();
+            let cls = 'badge-info';
+            if (/pay|regl|sold|termin|ok|valid|livr|actif/i.test(s)) cls = 'badge-success';
+            else if (/annul|cancel|perdu|refus|inactif|erreur/i.test(s)) cls = 'badge-danger';
+            else if (/attente|cours|partiel|en\s*cours|prepa/i.test(s)) cls = 'badge-warning';
+            return `<span class="badge ${cls}">${Utils.escapeHtml(value)}</span>`;
+        }
+
+        // ID → badge
+        if (col.type === 'id') {
+            return `<span class="badge badge-info">${Utils.escapeHtml(value)}</span>`;
+        }
+
+        if (col.type === 'money')   return Utils.formatCurrency(value);
+        if (col.type === 'percent') return Utils.formatPercent(value);
+        if (col.type === 'qty')     return Utils.formatNumber(value, 0);
+        if (col.type === 'date')    return Utils.formatDate(value);
+
+        return Utils.escapeHtml(value);
+    }
+
+    window.sortBy = function(index) {
+        if (STATE.sortCol === index) {
+            STATE.sortDir = -STATE.sortDir;
+        } else {
+            STATE.sortCol = index;
+            STATE.sortDir = 1;
+        }
+        render();
+    };
+
+    // ============================================================
+    // NAVIGATION / THEME / SIDEBAR
+    // ============================================================
+    window.toggleNavSub = function(el) {
+        const isOpen = el.classList.contains('open');
+        document.querySelectorAll('.nav-item.open').forEach(i => i.classList.remove('open'));
+        if (!isOpen) el.classList.add('open');
+    };
+
+    function initTheme() {
+        try {
+            const saved = localStorage.getItem('visiopro-theme') || 'auto';
+            applyTheme(saved);
+            const tt = document.getElementById('themeToggle');
+            if (tt && !tt.dataset.bound) {
+                tt.dataset.bound = '1';
+                tt.addEventListener('click', () => {
+                    const cur = document.documentElement.getAttribute('data-theme') || 'light';
+                    const next = cur === 'dark' ? 'light' : 'dark';
+                    applyTheme(next);
+                    localStorage.setItem('visiopro-theme', next);
+                });
+            }
+            const mq = window.matchMedia('(prefers-color-scheme: dark)');
+            const onChange = () => {
+                if ((localStorage.getItem('visiopro-theme') || 'auto') === 'auto') applyTheme('auto');
+            };
+            if (mq.addEventListener) mq.addEventListener('change', onChange);
+            else if (mq.addListener) mq.addListener(onChange);
+        } catch (e) { console.warn('initTheme:', e); }
+    }
+
+    function applyTheme(theme) {
+        if (theme === 'auto') {
+            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+        const icon = document.querySelector('#themeToggle i');
+        if (icon) icon.className = theme === 'dark' ? 'fas fa-sun' : 'fas fa-moon';
+    }
+
+    function initSidebar() {
+        const app = document.getElementById('app');
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        const btnMenu = document.getElementById('btnMenu');
+        if (!app || !sidebar || !btnMenu) return;
+        btnMenu.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+                sidebar.classList.toggle('open');
+                backdrop?.classList.toggle('open');
+            } else {
+                app.classList.toggle('sidebar-collapsed');
+                localStorage.setItem('visiopro-sidebar-collapsed', app.classList.contains('sidebar-collapsed'));
+            }
+        });
+        backdrop?.addEventListener('click', () => {
+            sidebar.classList.remove('open');
+            backdrop.classList.remove('open');
+        });
+        if (localStorage.getItem('visiopro-sidebar-collapsed') === 'true' && window.innerWidth > 768) {
+            app.classList.add('sidebar-collapsed');
+        }
+        sidebar.querySelectorAll('a, .nav-item').forEach(el => {
+            el.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('open');
+                    backdrop?.classList.remove('open');
+                }
+            });
+        });
+    }
+
+    function handleLogout() {
+        sessionStorage.clear();
+        localStorage.removeItem('utilisateur');
+        localStorage.removeItem('token');
+        localStorage.removeItem('apiToken');
+        localStorage.removeItem('selectedClient');
+        window.location.href = 'code.html';
+    }
+
+    // ============================================================
+    // INIT
+    // ============================================================
+    function initUser() {
+        const username = TokenManager.getUser();
+        const nameEl = document.getElementById('username-display-sidebar');
+        if (nameEl) nameEl.textContent = username;
+
+        const profileImg = document.getElementById('profile-img');
+        if (profileImg) {
+            const saved = sessionStorage.getItem('userPhoto');
+            profileImg.src = saved
+                ? saved
+                : `https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&background=4f46e5&color=fff&bold=true`;
+        }
+    }
+
+    function bindEvents() {
+        document.getElementById('search')?.addEventListener('input', applyFilters);
+        document.getElementById('refreshBtn')?.addEventListener('click', loadProformas);
+
+        document.getElementById('prevBtn')?.addEventListener('click', () => {
+            if (STATE.page > 1) { STATE.page--; render(); }
+        });
+        document.getElementById('nextBtn')?.addEventListener('click', () => {
+            const total = Math.ceil(STATE.view.length / CONFIG.PER_PAGE);
+            if (STATE.page < total) { STATE.page++; render(); }
+        });
+
+        document.getElementById('logout-btn')?.addEventListener('click', handleLogout);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        initSidebar();
+        initUser();
+        bindEvents();
+
+        if (!TokenManager.checkAndRedirect()) return;
+        loadProformas();
+    });
+})();
+</script>
+<script src="inactivite.js"></script>
+</body>
+</html>
