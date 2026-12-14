@@ -2263,7 +2263,8 @@
         AppState.user.token = token;
         const nd = $('username-display'); if (nd) nd.textContent = username;
         const pi = $('profile-img');
-        if (pi) pi.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&background=4f46e5&color=fff&bold=true`;
+        if (pi) pi.src = sessionStorage.getItem('userPhoto')
+    || `https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&background=4f46e5&color=fff&bold=true`;
         const lb = $('logout-btn');
         if (lb && !lb.dataset.bound) {
             lb.dataset.bound = '1';
@@ -3476,8 +3477,8 @@
         if (!nom) { highlightField('nom_complet'); showError('Le nom complet est obligatoire'); AppState.modals.sale.currentStep = 1; updateSaleStepDisplay(); return false; }
         if (!agence) { highlightField('agence'); showError('L\'agence est obligatoire'); AppState.modals.sale.currentStep = 1; updateSaleStepDisplay(); return false; }
         if (ac > net) { highlightField('acompte'); showError(`L'acompte (${formatCurrency(ac)}) ne peut pas dépasser le Net à payer (${formatCurrency(net)})`); AppState.modals.sale.currentStep = 3; updateSaleStepDisplay(); return false; }
-        return true;
-        if (!checkSAV()) return false;
+    if (!checkSAV()) return false;
+    return true;
     }
     
     
@@ -4223,15 +4224,7 @@
         $('dateDebut').value = '';
         $('dateFin').value = '';
         applySearchFilter();
-    });
-const pi = document.getElementById('profile-img');
-if (pi) {
-    const savedPhoto = sessionStorage.getItem('userPhoto');
-    pi.src = savedPhoto
-        ? savedPhoto
-        : `https://ui-avatars.com/api/?name=${encodeURIComponent(STATE.currentUser)}&background=4f46e5&color=fff&bold=true`;
-}
-    
+    });  
         // Persistance lignes par page
         const savedPerPage = localStorage.getItem('visiopro-items-per-page');
         if (savedPerPage) {
