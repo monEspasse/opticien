@@ -2677,42 +2677,38 @@
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
     
-    function applySearchFilter() {
-        const { headers, all } = AppState.clients;
-        const col = nom => headers.findIndex(h => normaliser(h).includes(nom));
-    
-        const term = normaliser($('searchInput')?.value);
-        const du = $('dateDebut')?.value || '';
-        const au = $('dateFin')?.value || '';
-        const { agence, analyse } = AppState.user;
-    
-        const iNom = getColIndex('nom', 1);
-        const iAgence = col('agence');
-        const iCommercial = col('commercial');
-        let iDate = col('date enregistrement');
-        if (iDate < 0) iDate = col('date de vente');
-    
-        // Colonne absente : on n'affiche rien plutôt que de tout montrer
-        const manquantes = [];
-        if (estRestreint(agence) && iAgence < 0) manquantes.push('Agence');
-        if (estRestreint(analyse) && iCommercial < 0) manquantes.push('Commercial');
-        if ((du || au) && iDate < 0) manquantes.push('Date Enregistrement');
-        if (manquantes.length) showError('Colonne absente de la liste : ' + manquantes.join(', '));
-    
-        AppState.clients.filtered = manquantes.length ? [] : all.filter(c => {
-            if (estRestreint(agence) && normaliser(c[iAgence]) !== normaliser(agence)) return false;
-            if (estRestreint(analyse) && normaliser(c[iCommercial]) !== normaliser(analyse)) return false;
-            if (du || au) {
-                const d = dateISO(c[iDate]);
-                if (!d || (du && d < du) || (au && d > au)) return false;
-            }
-            return !term || normaliser(c[iNom]).includes(term);
-        });
-    
-        AppState.clients.currentPage = 1;
-        applySortIfActive();
-        updateTableAndPagination();
-    }
+ function applySearchFilter() {
+    const { headers, all } = AppState.clients;
+    const col = nom => headers.findIndex(h => normaliser(h).includes(nom));
+
+    const term = normaliser($('searchInput')?.value);
+    const du = $('dateDebut')?.value || '';
+    const au = $('dateFin')?.value || '';
+    const { agence } = AppState.user;
+
+    const iNom = getColIndex('nom', 1);
+    const iAgence = col('agence');
+    let iDate = col('date enregistrement');
+    if (iDate < 0) iDate = col('date de vente');
+
+    const manquantes = [];
+    if (estRestreint(agence) && iAgence < 0) manquantes.push('Agence');
+    if ((du || au) && iDate < 0) manquantes.push('Date Enregistrement');
+    if (manquantes.length) showError('Colonne absente de la liste : ' + manquantes.join(', '));
+
+    AppState.clients.filtered = manquantes.length ? [] : all.filter(c => {
+        if (estRestreint(agence) && normaliser(c[iAgence]) !== normaliser(agence)) return false;
+        if (du || au) {
+            const d = dateISO(c[iDate]);
+            if (!d || (du && d < du) || (au && d > au)) return false;
+        }
+        return !term || normaliser(c[iNom]).includes(term);
+    });
+
+    AppState.clients.currentPage = 1;
+    applySortIfActive();
+    updateTableAndPagination();
+}
     
     function selectClient(data) {
         localStorage.setItem("selectedClient", JSON.stringify(data));
